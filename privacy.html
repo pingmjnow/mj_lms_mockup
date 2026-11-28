@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy &amp; data hosting — ABC Dental University</title>
+<meta name="description" content="What the DentaLearn platform stores, where it is hosted, and how long it is kept.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="privacy" data-chrome="public">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-header-slot"></div>
+
+<main id="main" class="site-main" tabindex="-1">
+  <div style="padding-top:26px">
+    <h1>Privacy &amp; data hosting notice</h1>
+    <p class="text-muted" style="max-width:70ch">What the platform records about a student, why, and where it is kept.</p>
+
+    <div class="note note--warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+      <div>
+        <p><strong>Prototype text.</strong> The final policy is subject to legal review by ABC Dental University and the
+          Ministry of Health, and to its written confirmation of the hosting arrangement (see open question #9).</p>
+      </div>
+    </div>
+
+    <div class="grid grid--2">
+      <div class="card">
+        <h2>What is stored</h2>
+        <ul class="text-sm">
+          <li>Identity: full name, email, student ID, batch, country, phone (optional)</li>
+          <li>Academic: enrolments, assessment attempts and answers, scores, grades, results</li>
+          <li>Attendance: joined/left times from Zoom, plus any manual override and its reason</li>
+          <li>Files: uploaded materials and generated transcripts and certificates</li>
+          <li>Audit: an append-only event log of exam starts, answer saves, proctoring events and sign-offs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Why it is stored</h2>
+        <ul class="text-sm">
+          <li>To deliver the course and record attendance for the 75% eligibility rule</li>
+          <li>To evidence that an assessment was sat under the stated conditions</li>
+          <li>To issue a diploma that an employer can verify years later</li>
+          <li>To satisfy Ministry reporting and audit requirements</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Where it is hosted</h2>
+        <p class="text-sm">Application, database and file storage are hosted in the AWS Cape Town region
+          (<span class="mono">af-south-1</span>), so student records remain on the African continent. Files sit in a
+          private object-storage bucket and are shared only through short-lived signed links. We would still welcome the
+          Ministry's written confirmation of this arrangement.</p>
+        <p class="text-sm mb-0">No student data is sent to advertising or analytics providers. The platform loads no
+          third-party scripts, fonts or trackers.</p>
+      </div>
+      <div class="card">
+        <h2>Who can see it</h2>
+        <dl class="kv text-sm">
+          <dt>Student</dt><dd>Their own record only</dd>
+          <dt>Faculty</dt><dd>Students enrolled in their courses</dd>
+          <dt>Admin</dt><dd>All records, for academic administration</dd>
+          <dt>Ministry</dt><dd>Read-only batch reporting and result sign-off</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h2>Retention</h2>
+        <p class="text-sm mb-0">Academic records — results, transcripts and certificates — are retained permanently,
+          because a diploma must remain verifiable for the rest of a graduate's career. Attendance and proctoring
+          telemetry is retained for the duration of the programme plus the audit period agreed with the Ministry.
+          Recordings are retained according to the recording policy, not indefinitely.</p>
+      </div>
+      <div class="card">
+        <h2>Student rights</h2>
+        <p class="text-sm mb-0">A student may request a copy of their record or ask for a correction by contacting the
+          registrar. Requests are logged. Records are never shared with a third party without consent or a legal
+          obligation.</p>
+      </div>
+    </div>
+
+    <p class="text-sm text-muted" style="margin-top:18px">Questions about this notice:
+      <a href="mailto:registrar@example.edu">registrar@example.edu</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <a class="rail-brand" href="index.html" style="padding:0 0 12px">
+        <span class="rail-brand__mark"><svg class="icon" aria-hidden="true"><use href="#i-tooth"></use></svg></span>
+        <span class="rail-brand__text">
+          <span class="rail-brand__name">ABC Dental University</span>
+          <span class="rail-brand__sub">Delivered by DentaLearn</span>
+        </span>
+      </a>
+      <p class="text-muted" style="font-size:.82rem;max-width:34ch">Diploma in Dental and Preventive Care, delivered
+        with the Ministry of Health.</p>
+    </div>
+    <div>
+      <h3>Programme</h3>
+      <ul>
+        <li><a href="index.html#curriculum">Curriculum</a></li>
+        <li><a href="verify.html">Verify a certificate</a></li>
+        <li><a href="screens.html">Reviewer map</a></li>
+        <li><a href="help.html">Prototype help</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact &amp; legal</h3>
+      <ul>
+        <li><a href="mailto:admissions@example.edu">admissions@example.edu</a></li>
+        <li><a href="privacy.html">Privacy &amp; data hosting</a></li>
+        <li>Mon–Fri, 09:00–17:00 WAT</li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__base">ABC Dental University · Delivered on DentaLearn · Prototype with sample data — not a live service</div>
+</footer>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

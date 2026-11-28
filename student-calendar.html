@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar — DentaLearn Student Hub</title>
+<meta name="description" content="Academic calendar: live classes, labs, assessments and holidays.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="student-calendar">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between" style="margin-bottom:18px">
+        <h1 class="page-title mb-0">Calendar</h1>
+        <div class="seg" role="group" aria-label="Calendar view">
+          <button class="seg__btn" type="button" data-cal-view="agenda" aria-pressed="true">Agenda</button>
+          <button class="seg__btn" type="button" data-cal-view="month" aria-pressed="false">Month</button>
+        </div>
+      </div>
+
+      <div id="cal-agenda">
+      <div class="grid grid--4 section" style="gap:10px">
+        <div class="card card--tight" style="text-align:center"><div class="text-sm text-muted"><time data-utc-offset="0" data-fmt="date">Today</time></div><strong>2 events</strong></div>
+        <div class="card card--tight" style="text-align:center"><div class="text-sm text-muted"><time data-utc-offset="1440" data-fmt="date">Tomorrow</time></div><strong>1 event</strong></div>
+        <div class="card card--tight" style="text-align:center"><div class="text-sm text-muted"><time data-utc-offset="2880" data-fmt="date">+2 days</time></div><strong>1 lab</strong></div>
+        <div class="card card--tight" style="text-align:center"><div class="text-sm text-muted"><time data-utc-offset="4320" data-fmt="date">+3 days</time></div><strong>1 deadline</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3 class="mb-0">Next 14 days</h3></div>
+        <ul class="list">
+          <li class="list__item">
+            <span class="role-card__icon" style="width:36px;height:36px"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-101 · Periodontal scaling demonstration</p>
+              <p class="list__meta"><time data-utc-offset="12" data-fmt="datetime">today</time> · 60 min · online</p>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="student-live.html">Join</a>
+          </li>
+          <li class="list__item">
+            <span class="role-card__icon" style="width:36px;height:36px"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-102 · Monthly quiz #3 closes</p>
+              <p class="list__meta"><time data-utc-offset="4320" data-fmt="datetime">in 3 days</time> · 45 min · online</p>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="student-exam.html">Open</a>
+          </li>
+          <li class="list__item">
+            <span class="role-card__icon" style="width:36px;height:36px"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-103 · Infection control practical</p>
+              <p class="list__meta"><time data-utc-offset="3000" data-fmt="datetime">in 2 days</time> · 120 min · Lagos teaching lab</p>
+            </div>
+            <span class="badge badge--warn">In person</span>
+          </li>
+          <li class="list__item">
+            <span class="role-card__icon" style="width:36px;height:36px"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-102 · Radiology interpretation workshop</p>
+              <p class="list__meta"><time data-utc-offset="1560" data-fmt="datetime">tomorrow</time> · 60 min · online</p>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="student-live.html">Details</a>
+          </li>
+          <li class="list__item">
+            <span class="role-card__icon" style="width:36px;height:36px"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">Public holiday — no classes</p>
+              <p class="list__meta"><time data-utc-offset="7200" data-fmt="date">in 5 days</time></p>
+            </div>
+            <span class="badge">Holiday</span>
+          </li>
+        </ul>
+      </div>
+      </div>
+
+      <section id="cal-month" class="card card--flush" aria-label="Month view" hidden></section>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/calendar.js"></script>
+</body>
+</html>

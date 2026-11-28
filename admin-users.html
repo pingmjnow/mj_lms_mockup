@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Users &amp; enrollment — DentaLearn Admin</title>
+<meta name="description" content="Create users individually or import a batch from CSV, with row-level validation.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="admin-users">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between">
+        <div>
+          <h1 class="page-title mb-0">Users &amp; enrollment</h1>
+          <p class="text-muted text-sm mb-0">35 students · 3 faculty · 1 Ministry user · 2 administrators</p>
+        </div>
+        <button class="btn btn--ghost btn--sm" data-open="#add-user-modal" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add one user
+        </button>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card__head">
+          <div>
+            <h3 class="mb-0">Bulk import students</h3>
+            <p class="card__hint">An Excel or CSV file with one student per row — columns: full name, student ID, email, batch
+              <button class="help" data-help="csv" aria-label="More information about how import validation works">?</button>
+            </p>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="assets/data/students-template.csv" download>
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Template
+          </a>
+        </div>
+
+        <div class="import-drop" id="import-drop">
+          <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+          <p class="import-drop__title">Choose a file, or drop it here</p>
+          <p class="import-drop__hint">Excel (.xlsx, .xls) or CSV · up to 500 rows</p>
+          <label class="btn btn--sm" for="import-file">
+            <svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg> Browse files
+          </label>
+          <input class="sr-only" type="file" id="import-file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+        </div>
+
+        <div id="import-preview" hidden>
+          <div class="card__head" style="margin-top:16px">
+            <div>
+              <h3 class="mb-0" id="import-file-name">students.csv</h3>
+              <p class="card__hint" id="import-summary"></p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn--ghost btn--sm" type="button" id="import-reset">Choose another file</button>
+              <button class="btn btn--sm" type="button" id="import-run">Import</button>
+            </div>
+          </div>
+          <div class="table__wrap">
+            <table class="table table--stack">
+              <thead><tr><th>Row</th><th>Name</th><th>Student ID</th><th>Email</th><th>Batch</th><th>Status</th></tr></thead>
+              <tbody id="import-tbody"></tbody>
+            </table>
+          </div>
+          <p class="hint" id="import-foot"></p>
+        </div>
+
+        <div class="note note--ok" id="import-done" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg>
+          <div><p id="import-done-text"></p></div>
+        </div>
+
+        <div class="note" style="margin-top:14px;margin-bottom:0">
+          <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+          <div><p>Each imported student receives a welcome email with a temporary password. A bounced address is
+            flagged here, not lost.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div><h3 class="mb-0">Recent accounts</h3><p class="card__hint">Role, batch and account state</p></div>
+        </div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Batch</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Name"><strong>Amina Okafor</strong></td>
+                <td data-label="Email">amina.okafor@student.example.edu</td>
+                <td data-label="Role"><span class="badge badge--brand">Student</span></td>
+                <td data-label="Batch">2026/2027</td>
+                <td data-label="Status"><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Active</span></span></td>
+              </tr>
+              <tr>
+                <td data-label="Name"><strong>Dr. R. Kulkarni</strong></td>
+                <td data-label="Email">r.kulkarni@example.edu</td>
+                <td data-label="Role"><span class="badge badge--info">Faculty</span></td>
+                <td data-label="Batch">—</td>
+                <td data-label="Status"><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Active</span></span></td>
+              </tr>
+              <tr>
+                <td data-label="Name"><strong>Dr. M. Musa</strong></td>
+                <td data-label="Email">m.musa@moh.example.gov</td>
+                <td data-label="Role"><span class="badge badge--warn">Ministry</span></td>
+                <td data-label="Batch">—</td>
+                <td data-label="Status"><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Active</span></span></td>
+              </tr>
+              <tr>
+                <td data-label="Name"><strong>Samuel Adeyemi</strong></td>
+                <td data-label="Email">samuel.adeyemi@student.example.edu</td>
+                <td data-label="Role"><span class="badge badge--brand">Student</span></td>
+                <td data-label="Batch">2026/2027</td>
+                <td data-label="Status"><span class="badge badge--warn"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg><span>Session locked</span></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint" style="margin-top:10px">A locked session means the student is signed in elsewhere. Releasing
+          it signs the older device out.</p>
+      </div>
+
+      <div class="modal" id="add-user-modal" role="dialog" aria-modal="true" aria-labelledby="add-user-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="add-user-title">Add a user</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <div class="grid grid--2">
+            <div class="form-field"><label for="u-name">Full name</label><input class="input" id="u-name"></div>
+            <div class="form-field"><label for="u-email">Email</label><input class="input" id="u-email" type="email"></div>
+            <div class="form-field">
+              <label for="u-role">Role</label>
+              <select class="select" id="u-role"><option selected>Student</option><option>Faculty</option><option>Admin</option><option>Ministry</option></select>
+            </div>
+            <div class="form-field"><label for="u-student_id">Student ID</label><input class="input" id="u-student_id"></div>
+          </div>
+          <p class="hint">Prototype form — nothing is saved.</p>
+          <div class="btn-row" style="margin-top:14px">
+            <button class="btn" data-close type="button" onclick="DL.toast('User created and welcome email queued')">Create user</button>
+            <button class="btn btn--ghost" data-close type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/admin-import.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic setup — DentaLearn Admin</title>
+<meta name="description" content="Programmes, batches, semesters, courses and the academic calendar.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="admin-academic">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between">
+        <div>
+          <h1 class="page-title mb-0">Academic setup</h1>
+          <p class="text-muted text-sm mb-0">The two-year programme, its batch, semesters and courses</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn--ghost btn--sm" data-open="#add-modal" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add course
+          </button>
+          <button class="btn btn--sm" data-open="#add-modal" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> New batch
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid--2" style="margin-top:16px">
+        <div class="card">
+          <div class="card__head">
+            <div><h3 class="mb-0">Programme</h3><p class="card__hint">Public catalogue entry</p></div>
+            <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>Published</span></span>
+          </div>
+          <dl class="kv">
+            <dt>Code</dt><dd class="mono">DDPC-2Y</dd>
+            <dt>Title</dt><dd>Diploma in Dental and Preventive Care</dd>
+            <dt>Duration</dt><dd>24 months · 4 semesters</dd>
+            <dt>Awarding body</dt><dd>ABC Dental University</dd>
+            <dt>Partner</dt><dd>Ministry of Health</dd>
+          </dl>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>            <h3 class="mb-0">Active batch</h3><p class="card__hint">2026/2027</p></div>
+            <span class="badge badge--brand">35 students</span>
+          </div>
+          <dl class="kv">
+            <dt>Starts</dt><dd><time data-utc="2026-09-01T00:00:00Z" data-fmt="date">1 Sep 2026</time></dd>
+            <dt>Ends</dt><dd><time data-utc="2028-08-31T00:00:00Z" data-fmt="date">31 Aug 2028</time></dd>
+            <dt>Semester</dt><dd>Semester 1 (Part 1)</dd>
+            <dt>Time zone basis</dt><dd>All stored in UTC; displayed per viewer</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div><h3 class="mb-0">Semesters</h3><p class="card__hint">Part 1 = Year 1 · Part 2 = Year 2</p></div>
+        </div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead><tr><th>Term</th><th>Title</th><th>Part</th><th>Starts</th><th>Ends</th><th>Courses</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Term" class="num">1</td>
+                <td data-label="Title"><strong>Foundations</strong></td>
+                <td data-label="Part"><span class="badge badge--brand">Part 1</span></td>
+                <td data-label="Starts"><time data-utc="2026-09-01T00:00:00Z" data-fmt="date">1 Sep 2026</time></td>
+                <td data-label="Ends"><time data-utc="2026-12-20T00:00:00Z" data-fmt="date">20 Dec 2026</time></td>
+                <td data-label="Courses" class="num">3</td>
+              </tr>
+              <tr>
+                <td data-label="Term" class="num">2</td>
+                <td data-label="Title"><strong>Materials &amp; Technique</strong></td>
+                <td data-label="Part"><span class="badge badge--brand">Part 1</span></td>
+                <td data-label="Starts"><time data-utc="2027-01-12T00:00:00Z" data-fmt="date">12 Jan 2027</time></td>
+                <td data-label="Ends"><time data-utc="2027-05-15T00:00:00Z" data-fmt="date">15 May 2027</time></td>
+                <td data-label="Courses" class="num">3</td>
+              </tr>
+              <tr>
+                <td data-label="Term" class="num">3</td>
+                <td data-label="Title"><strong>Preventive Dentistry</strong></td>
+                <td data-label="Part"><span class="badge badge--info">Part 2</span></td>
+                <td data-label="Starts"><time data-utc="2027-09-06T00:00:00Z" data-fmt="date">6 Sep 2027</time></td>
+                <td data-label="Ends"><time data-utc="2027-12-19T00:00:00Z" data-fmt="date">19 Dec 2027</time></td>
+                <td data-label="Courses" class="num">3</td>
+              </tr>
+              <tr>
+                <td data-label="Term" class="num">4</td>
+                <td data-label="Title"><strong>Clinical Chairside Care</strong></td>
+                <td data-label="Part"><span class="badge badge--info">Part 2</span></td>
+                <td data-label="Starts"><time data-utc="2028-01-11T00:00:00Z" data-fmt="date">11 Jan 2028</time></td>
+                <td data-label="Ends"><time data-utc="2028-06-30T00:00:00Z" data-fmt="date">30 Jun 2028</time></td>
+                <td data-label="Courses" class="num">3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div><h3 class="mb-0">Semester 1 courses</h3><p class="card__hint">Instructor assignment and weighting</p></div>
+        </div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead><tr><th>Code</th><th>Title</th><th>Instructor</th><th class="num">Continuous</th><th class="num">Final</th><th>Students</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Code" class="mono">DEN-101</td>
+                <td data-label="Title"><strong>Oral Anatomy &amp; Dental Histology</strong></td>
+                <td data-label="Instructor">Dr. R. Kulkarni</td>
+                <td data-label="Continuous" class="num">40%</td>
+                <td data-label="Final" class="num">60%</td>
+                <td data-label="Students" class="num">35</td>
+              </tr>
+              <tr>
+                <td data-label="Code" class="mono">DEN-102</td>
+                <td data-label="Title"><strong>Dental Radiology &amp; Imaging</strong></td>
+                <td data-label="Instructor">Dr. S. Adeyemi</td>
+                <td data-label="Continuous" class="num">40%</td>
+                <td data-label="Final" class="num">60%</td>
+                <td data-label="Students" class="num">35</td>
+              </tr>
+              <tr>
+                <td data-label="Code" class="mono">DEN-103</td>
+                <td data-label="Title"><strong>Infection Control &amp; Preventive Practice</strong></td>
+                <td data-label="Instructor">Dr. P. Nwosu</td>
+                <td data-label="Continuous" class="num">40%</td>
+                <td data-label="Final" class="num">60%</td>
+                <td data-label="Students" class="num">35</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="note">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <div><p>Dates are stored in UTC and shown in each viewer’s time zone.</p></div>
+      </div>
+
+      <div class="modal" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="add-title">Create record</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <div class="form-field">
+            <label for="add-name">Name</label>
+            <input class="input" id="add-name" placeholder="e.g. 2027/2028">
+          </div>
+          <div class="form-field">
+            <label for="add-code">Code</label>
+            <input class="input" id="add-code" placeholder="e.g. DDPC-27">
+          </div>
+          <p class="hint">Prototype form — nothing is saved.</p>
+          <div class="btn-row" style="margin-top:14px">
+            <button class="btn" data-close type="button" onclick="DL.toast('Record created (prototype only)')">Create</button>
+            <button class="btn btn--ghost" data-close type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

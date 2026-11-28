@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner documents — DentaLearn Ministry</title>
+<meta name="description" content="Ministry circulars and local clinical guidelines published to batches.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="partner-docs">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <h1 class="page-title">Partner documents</h1>
+      <p class="text-muted text-sm">Ministry circulars, national guidelines and local protocols, published to the
+        batch beside faculty material.</p>
+
+      <div class="grid grid--sidebar">
+        <div class="card">
+          <div class="card__head">
+            <div><h3 class="mb-0">Published to batch 2026/2027</h3>
+              <p class="card__hint">3 documents · visible to all 35 students</p></div>
+          </div>
+          <ul class="list">
+            <li class="list__item">
+              <span class="role-card__icon" style="width:38px;height:38px"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></span>
+              <div style="flex:1;min-width:0">
+                <p class="list__title mb-0">National infection control circular 2026</p>
+                <p class="list__meta">PDF · published <time data-utc-offset="-4320" data-fmt="date">3 days ago</time> · visible to batch</p>
+              </div>
+              <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>Published</span></span>
+            </li>
+            <li class="list__item">
+              <span class="role-card__icon" style="width:38px;height:38px"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></span>
+              <div style="flex:1;min-width:0">
+                <p class="list__title mb-0">Community oral health — Ministry guidance</p>
+                <p class="list__meta">PDF · published <time data-utc-offset="-14400" data-fmt="date">10 days ago</time></p>
+              </div>
+              <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>Published</span></span>
+            </li>
+            <li class="list__item">
+              <span class="role-card__icon" style="width:38px;height:38px"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></span>
+              <div style="flex:1;min-width:0">
+                <p class="list__title mb-0">Regional sterilisation protocol — draft</p>
+                <p class="list__meta">PDF · not yet visible to students</p>
+              </div>
+              <span class="badge">Draft</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Publish a document</h3>
+          <form onsubmit="return false">
+            <div class="form-field">
+              <label for="p-title">Title</label>
+              <input class="input" id="p-title" placeholder="e.g. Ministry circular 14/2026">
+            </div>
+            <div class="form-field">
+              <label for="p-file">File</label>
+              <input class="input" id="p-file" type="file">
+              <p class="hint">PDF or DOCX up to 20 MB.</p>
+            </div>
+            <div class="form-field">
+              <label for="p-course">Visibility</label>
+              <select class="select" id="p-course">
+                <option selected>All courses — whole batch</option>
+                <option>DEN-103 · Infection Control only</option>
+                <option>DEN-201 · Community Preventive Dentistry only</option>
+              </select>
+            </div>
+            <div class="switch">
+              <div class="switch__body">
+                <p class="switch__title">Notify students by email</p>
+                <p class="switch__hint">One email per document, not per course</p>
+              </div>
+              <input type="checkbox" checked aria-label="Notify students by email">
+            </div>
+            <button class="btn btn--block" type="button" style="margin-top:14px"
+              onclick="DL.toast('Document queued for publication to the 2026/2027 batch')">
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> Publish document
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="note">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+        <div><p>Ministry uploads appear beside faculty material and cannot be edited by faculty.</p></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question bank &amp; exam builder — DentaLearn Faculty</title>
+<meta name="description" content="Build an image-based MCQ assessment and configure proctoring rules.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="instructor-exam-builder">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between">
+        <div>
+          <h1 class="page-title mb-0">DEN-102 · Monthly quiz #3</h1>
+          <p class="text-muted text-sm mb-0">Draft · not yet published to students</p>
+        </div>
+        <span class="badge badge--warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span>Draft</span></span>
+      </div>
+
+      <div class="grid grid--main-side" style="margin-top:16px">
+        <div>
+          <div class="card">
+            <div class="card__head"><h3 class="mb-0">Assessment settings</h3></div>
+            <div class="grid grid--2">
+              <div class="form-field">
+                <label for="a-type">Type</label>
+                <select class="select" id="a-type">
+                  <option selected>Monthly quiz</option>
+                  <option>Part 1 final</option>
+                  <option>Part 2 final</option>
+                  <option>Offline practical</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="a-course">Course</label>
+                <select class="select" id="a-course"><option selected>DEN-102 · Dental Radiology</option><option>DEN-101 · Oral Anatomy</option></select>
+              </div>
+              <div class="form-field">
+                <label for="a-duration">Duration (minutes)</label>
+                <input class="input" id="a-duration" type="number" value="45">
+              </div>
+              <div class="form-field">
+                <label for="a-marks">Total marks</label>
+                <input class="input" id="a-marks" type="number" value="50">
+              </div>
+              <div class="form-field">
+                <label for="a-pass">Pass mark</label>
+                <input class="input" id="a-pass" type="number" value="25">
+              </div>
+              <div class="form-field">
+                <label for="a-attempts">Max attempts</label>
+                <input class="input" id="a-attempts" type="number" value="1">
+              </div>
+              <div class="form-field">
+                <label for="a-scoring">Retake policy</label>
+                <select class="select" id="a-scoring"><option selected>Highest score counts</option><option>Latest score counts</option></select>
+                <p class="hint">Applies only when more than one attempt exists.
+                  <button class="help" data-help="scoring" aria-label="More information about retake policy">?</button></p>
+              </div>
+              <div class="form-field">
+                <label for="a-window">Window closes</label>
+                <input class="input" id="a-window" value="3 days after opening">
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__head">
+              <div><h3 class="mb-0">Questions</h3><p class="card__hint" id="q-summary">24 questions · 34 marks</p></div>
+              <div class="btn-row">
+                <span class="btn-help">
+                  <button class="btn btn--ghost btn--sm" type="button" data-help="bulk-import">
+                    <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> Bulk import
+                  </button>
+                  <button class="help" type="button" data-help="bulk-import" aria-label="What bulk import will do">?</button>
+                </span>
+                <button class="btn btn--ghost btn--sm" type="button" id="add-question" data-open="#q-modal">
+                  <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add question
+                </button>
+              </div>
+            </div>
+            <div class="stack-sm" id="q-list">
+              <div class="q-row card card--tight">
+                <div class="row row--between">
+                  <strong>Question 1</strong>
+                  <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Saved</span></span>
+                </div>
+                <p class="text-sm text-muted mb-0" style="margin-top:6px">Image MCQ · 2 marks · 4 options · correct answer B</p>
+              </div>
+              <div class="q-row card card--tight">
+                <div class="row row--between">
+                  <strong>Question 2</strong>
+                  <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Saved</span></span>
+                </div>
+                <p class="text-sm text-muted mb-0" style="margin-top:6px">Text MCQ · 2 marks · 4 options · correct answer A</p>
+              </div>
+            </div>
+            <p class="hint" style="margin-top:10px">Questions and options are shuffled per attempt, so copying an
+              answer letter does not help.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card__head"><h3 class="mb-0">Exam rules</h3></div>
+            <div class="switch">
+              <div class="switch__body">
+                <p class="switch__title">Shuffle questions</p>
+                <p class="switch__hint">Each attempt gets a different order</p>
+              </div>
+              <input type="checkbox" checked aria-label="Shuffle questions">
+            </div>
+            <div class="switch">
+              <div class="switch__body">
+                <p class="switch__title">Shuffle options</p>
+                <p class="switch__hint">A/B/C/D order changes per attempt</p>
+              </div>
+              <input type="checkbox" checked aria-label="Shuffle options">
+            </div>
+            <div class="switch">
+              <div class="switch__body">
+                <p class="switch__title">Require fullscreen</p>
+                <p class="switch__hint">Exiting is recorded as an event</p>
+              </div>
+              <input type="checkbox" aria-label="Require fullscreen">
+            </div>
+            <div class="switch">
+              <div class="switch__body">
+                <p class="switch__title">Allow resume after disconnect</p>
+                <p class="switch__hint">The clock never pauses</p>
+              </div>
+              <input type="checkbox" checked aria-label="Allow resume after disconnect">
+            </div>
+            <div class="form-field" style="margin-top:12px">
+              <label for="a-tabs">Maximum tab switches
+                <button class="help" data-help="tab-switch" aria-label="More information about tab switches">?</button>
+              </label>
+              <input class="input" id="a-tabs" type="number" value="3">
+              <p class="hint">At the limit the attempt is submitted automatically.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__head"><h3 class="mb-0">Publish</h3></div>
+            <p class="text-sm text-muted">Students in DEN-102 see this assessment once it is published. Results stay
+              hidden until the Ministry signs them off.</p>
+            <button class="btn btn--block" type="button" onclick="DL.toast('Assessment published to 35 enrolled students')">
+              <svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg> Publish assessment
+            </button>
+            <button class="btn btn--ghost btn--block" type="button" style="margin-top:8px">Save as draft</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="q-modal" role="dialog" aria-modal="true" aria-labelledby="q-modal-title">
+  <div class="modal__panel modal__panel--wide">
+    <div class="modal__head">
+      <div>
+        <h2 id="q-modal-title">Add a question</h2>
+        <p class="card__hint">Pick the type first — the fields below change with it.</p>
+      </div>
+      <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+
+    <div class="qpicks" role="radiogroup" aria-labelledby="q-type-label">
+      <span class="sr-only" id="q-type-label">Question type</span>
+      <label class="qpick"><input type="radio" name="q-type" value="single" checked>
+        <span class="qpick__name">Single choice</span><span class="qpick__hint">One correct option</span></label>
+      <label class="qpick"><input type="radio" name="q-type" value="multi">
+        <span class="qpick__name">Select all that apply</span><span class="qpick__hint">Several correct options</span></label>
+      <label class="qpick"><input type="radio" name="q-type" value="order">
+        <span class="qpick__name">Put in order</span><span class="qpick__hint">Steps in the right sequence</span></label>
+      <label class="qpick"><input type="radio" name="q-type" value="figure">
+        <span class="qpick__name">Identify the image</span><span class="qpick__hint">Still image plus options</span></label>
+      <label class="qpick"><input type="radio" name="q-type" value="video">
+        <span class="qpick__name">Watch the clip</span><span class="qpick__hint">Short video plus options</span></label>
+      <label class="qpick qpick--off"><input type="radio" name="q-type" value="image" disabled>
+        <span class="qpick__name">Click the image</span><span class="qpick__hint">Phase 2 - needs a region editor</span></label>
+    </div>
+    <p class="hint">Click-the-image authoring needs a region editor and is not in Phase&nbsp;1.
+      <a href="out-of-scope.html">Future scope</a>.</p>
+
+    <div class="grid grid--2" style="margin-top:14px">
+      <div class="form-field"><label for="q-course">Course</label>
+        <select class="select" id="q-course"><option selected>DEN-102 · Dental Radiology</option><option>DEN-101 · Oral Anatomy</option><option>DEN-103 · Infection Control</option></select></div>
+      <div class="form-field"><label for="q-marks">Marks</label>
+        <select class="select" id="q-marks"><option selected>1</option><option>2</option></select></div>
+    </div>
+    <div class="form-field"><label for="q-prompt">Question text</label>
+      <textarea class="textarea" id="q-prompt" placeholder="What should the student answer?"></textarea></div>
+
+    <div data-qpanel="figure" hidden>
+      <div class="grid grid--2">
+        <div class="form-field"><label for="q-figure">Image</label>
+          <select class="select" id="q-figure">
+            <option value="Periapical radiograph" selected>Periapical radiograph</option>
+            <option value="Sharps container">Sharps container</option>
+            <option value="Tooth in its socket">Tooth in its socket</option>
+            <option value="Both dental arches">Both dental arches</option>
+            <option value="Lateral jaws">Lateral jaws</option>
+          </select></div>
+        <div class="form-field"><label for="q-figure-caption">Caption shown under the image</label>
+          <input class="input" id="q-figure-caption" placeholder="e.g. lower molars, distal site"></div>
+      </div>
+    </div>
+
+    <div data-qpanel="video" hidden>
+      <div class="grid grid--2">
+        <div class="form-field"><label for="q-video">Clip</label>
+          <select class="select" id="q-video">
+            <option value="Probing depth demonstration" selected>Probing depth demonstration · 12 s</option>
+            <option value="Hand-rub sequence">Hand-rub sequence · 15 s</option>
+          </select></div>
+        <div class="form-field"><label for="q-video-caption">Caption shown under the player</label>
+          <input class="input" id="q-video-caption" placeholder="e.g. press play to watch the probing sequence"></div>
+      </div>
+    </div>
+
+    <div data-qpanel="options">
+      <p class="card__hint" data-opts-hint>Mark the single correct answer.</p>
+      <div class="qopts" data-opts="single">
+      <div class="qopt"><input type="radio" name="q-correct" value="0" checked aria-label="Option A is correct"><span class="qopt__key">A</span><input class="input" placeholder="Option A"></div>
+      <div class="qopt"><input type="radio" name="q-correct" value="1" aria-label="Option B is correct"><span class="qopt__key">B</span><input class="input" placeholder="Option B"></div>
+      <div class="qopt"><input type="radio" name="q-correct" value="2" aria-label="Option C is correct"><span class="qopt__key">C</span><input class="input" placeholder="Option C"></div>
+      <div class="qopt"><input type="radio" name="q-correct" value="3" aria-label="Option D is correct"><span class="qopt__key">D</span><input class="input" placeholder="Option D"></div>
+      </div>
+      <button class="btn btn--ghost btn--sm" type="button" data-add-opt="single">+ Add option</button>
+    </div>
+
+    <div data-qpanel="multi" hidden>
+      <p class="card__hint">Tick every correct option — students must select all of them.</p>
+      <div class="qopts" data-opts="multi">
+      <div class="qopt"><input type="checkbox" name="q-correct-multi" value="0" aria-label="Option A is correct"><span class="qopt__key">A</span><input class="input" placeholder="Option A"></div>
+      <div class="qopt"><input type="checkbox" name="q-correct-multi" value="1" aria-label="Option B is correct"><span class="qopt__key">B</span><input class="input" placeholder="Option B"></div>
+      <div class="qopt"><input type="checkbox" name="q-correct-multi" value="2" aria-label="Option C is correct"><span class="qopt__key">C</span><input class="input" placeholder="Option C"></div>
+      <div class="qopt"><input type="checkbox" name="q-correct-multi" value="3" aria-label="Option D is correct"><span class="qopt__key">D</span><input class="input" placeholder="Option D"></div>
+      </div>
+      <button class="btn btn--ghost btn--sm" type="button" data-add-opt="multi">+ Add option</button>
+    </div>
+
+    <div data-qpanel="order" hidden>
+      <p class="card__hint">Type the steps in the <strong>correct order</strong> — students see them shuffled.</p>
+      <div class="qopts" data-opts="order">
+      <div class="qopt"><span class="qopt__key">1</span><input class="input" placeholder="Step 1"></div>
+      <div class="qopt"><span class="qopt__key">2</span><input class="input" placeholder="Step 2"></div>
+      <div class="qopt"><span class="qopt__key">3</span><input class="input" placeholder="Step 3"></div>
+      <div class="qopt"><span class="qopt__key">4</span><input class="input" placeholder="Step 4"></div>
+      </div>
+      <button class="btn btn--ghost btn--sm" type="button" data-add-opt="order">+ Add step</button>
+    </div>
+
+    <div class="btn-row" style="margin-top:16px">
+      <button class="btn" type="button" id="q-save">Add question</button>
+      <button class="btn btn--ghost" data-close type="button">Cancel</button>
+    </div>
+    <p class="hint">Prototype form — the new question is appended to the list, nothing is stored.</p>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/question-authoring.js"></script>
+</body>
+</html>

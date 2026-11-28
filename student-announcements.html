@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Announcements — DentaLearn Student Hub</title>
+<meta name="description" content="Notices from faculty, administration and the Ministry, filtered by category.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="student-announcements">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+        <div>
+          <h1 class="page-title mb-0">Announcements</h1>
+          <p class="text-muted text-sm mb-0">6 notices · faculty, administration and the Ministry · newest first</p>
+        </div>
+        <div class="seg" role="group" aria-label="Filter announcements">
+          <button class="seg__btn" type="button" data-ann-filter="all" aria-pressed="true">All</button>
+          <button class="seg__btn" type="button" data-ann-filter="admin" aria-pressed="false">Administration</button>
+          <button class="seg__btn" type="button" data-ann-filter="course" aria-pressed="false">Course</button>
+          <button class="seg__btn" type="button" data-ann-filter="exam" aria-pressed="false">Exams</button>
+        </div>
+      </div>
+
+      <div class="note note--dev">
+        <svg class="icon" aria-hidden="true"><use href="#i-hammer"></use></svg>
+        <div>
+          <p class="mb-0"><strong>Concept — Phase&nbsp;2.</strong> The noticeboard is shown for review. Posting, attachments,
+            read receipts and broadcasts are not in Phase&nbsp;1; the notices below are sample text.
+            <a href="out-of-scope.html">Future scope</a></p>
+        </div>
+      </div>
+
+      <div class="grid" id="ann-list" style="gap:12px">
+
+        <article class="card" data-ann="admin">
+          <div class="row" style="gap:8px;margin-bottom:8px">
+            <span class="badge badge--brand">Administration</span>
+            <time class="text-sm text-muted" data-utc-offset="-2880" data-fmt="relative">2 days ago</time>
+            <span class="badge badge--warn" style="margin-left:auto"><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg><span>Pinned</span></span>
+          </div>
+          <h2 style="margin:0 0 6px">Thursday’s practical moves to Lab 2</h2>
+          <p class="text-sm mb-0">The Periodontal Scaling practical on Thursday 3 December moves from Lab 1 to
+            <strong>Lab 2</strong> while the compressor is serviced. Same time, same tutor — bring your own
+            articulating paper and a spare mask. If you cannot attend, tell the faculty office by Wednesday noon.</p>
+        </article>
+
+        <article class="card" data-ann="exam">
+          <div class="row" style="gap:8px;margin-bottom:8px">
+            <span class="badge badge--info">Exams</span>
+            <time class="text-sm text-muted" data-utc-offset="-1440" data-fmt="relative">1 day ago</time>
+            <span class="badge" style="margin-left:auto">DEN-101 · DEN-102 · DEN-103</span>
+          </div>
+          <h2 style="margin:0 0 6px">Part 1 finals timetable published</h2>
+          <p class="text-sm mb-0">The Part 1 final timetable is on the calendar. Both exams are online with a
+            server-side timer; your tutor schedules the practical viva. Check your batch’s slot and tell us within a
+            week if two exams clash.</p>
+        </article>
+
+        <article class="card" data-ann="course">
+          <div class="row" style="gap:8px;margin-bottom:8px">
+            <span class="badge badge--ok">Course</span>
+            <time class="text-sm text-muted" data-utc-offset="-4320" data-fmt="relative">3 days ago</time>
+            <span class="badge" style="margin-left:auto">Dr. R. Kulkarni</span>
+          </div>
+          <h2 style="margin:0 0 6px">DEN-102 quiz #3 opens Monday</h2>
+          <p class="text-sm mb-0">Quiz #3 covers periapical radiology: 24 questions, 45 minutes, one attempt. It closes
+            on Sunday at midnight. Two questions use radiographs — practise with the workbook first.</p>
+        </article>
+
+        <article class="card" data-ann="admin">
+          <div class="row" style="gap:8px;margin-bottom:8px">
+            <span class="badge badge--brand">Administration</span>
+            <time class="text-sm text-muted" data-utc-offset="-8640" data-fmt="relative">6 days ago</time>
+          </div>
+          <h2 style="margin:0 0 6px">Student ID cards ready for collection</h2>
+          <p class="text-sm mb-0">Collect your student ID card from the faculty office, 09:00–16:00 on weekdays, with
+            photo ID. The card carries the ID used on attendance sheets, the gradebook and your final documents.</p>
+        </article>
+
+        <article class="card" data-ann="course">
+          <div class="row" style="gap:8px;margin-bottom:8px">
+            <span class="badge badge--ok">Course</span>
+            <time class="text-sm text-muted" data-utc-offset="-11520" data-fmt="relative">8 days ago</time>
+            <span class="badge" style="margin-left:auto">Dr. R. Kulkarni</span>
+          </div>
+          <h2 style="margin:0 0 6px">New radiograph workbook in DEN-101</h2>
+          <p class="text-sm mb-0">A 12-page workbook of periapical and bitewing series is in
+            <a href="student-courses.html">My courses</a>. Each figure has a short prompt; we will work through the
+            first six in Thursday's class. The 1.4&nbsp;MB PDF opens on a phone.</p>
+        </article>
+
+        <article class="card" data-ann="exam">
+          <div class="row" style="gap:8px;margin-bottom:8px">
+            <span class="badge badge--info">Exams</span>
+            <time class="text-sm text-muted" data-utc-offset="-17280" data-fmt="relative">12 days ago</time>
+          </div>
+          <h2 style="margin:0 0 6px">Quiz #2 marks released</h2>
+          <p class="text-sm mb-0">DEN-102 quiz #2 marks are on
+            <a href="student-results.html">Results &amp; certificates</a>. Class average: 72%. If a question looks
+            mis-marked, raise it with the faculty office within seven days; after that the sheet goes to the Ministry
+            for sign-off.</p>
+        </article>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

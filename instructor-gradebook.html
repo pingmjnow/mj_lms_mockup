@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradebook — DentaLearn Faculty</title>
+<meta name="description" content="Weighted gradebook: continuous assessment plus final examination.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="instructor-gradebook">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between">
+        <div>
+          <h1 class="page-title mb-0">DEN-102 · Semester 1 gradebook</h1>
+          <p class="text-muted text-sm mb-0">Continuous 40% · Final 60%
+            <button class="help" data-help="scoring" aria-label="More information about how totals are calculated">?</button></p>
+        </div>
+        <span class="badge badge--info" id="gradebook-status">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span>Draft — not submitted</span>
+        </span>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card__head">
+          <div><h3 class="mb-0">35 students</h3>
+            <p class="card__hint">Scores are rounded to one decimal; the pass mark is 50% of the total</p></div>
+          <div class="btn-row">
+            <button class="btn btn--ghost btn--sm" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Export
+            </button>
+            <button class="btn btn--sm" type="button" id="submit-results">
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> Submit to Ministry
+            </button>
+          </div>
+        </div>
+
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead>
+              <tr><th>Student</th><th>Student ID</th><th class="num">Continuous /40</th><th class="num">Final /60</th><th class="num">Total</th><th>Grade</th><th class="col-action"><span class="sr-only">Action</span></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Student"><strong>Amina Okafor</strong></td>
+                <td data-label="Student ID" class="mono">DEN/26/14</td>
+                <td data-label="Continuous /40" class="num">32.4</td>
+                <td data-label="Final /60" class="num">46.8</td>
+                <td data-label="Total" class="num"><strong>79.2</strong></td>
+                <td data-label="Grade"><div class="col-grade"><span class="badge badge--ok">B</span></div></td>
+                <td data-label="Action" class="col-action col-action--empty"><div class="col-action__inner"></div></td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong>Chinedu Eze</strong></td>
+                <td data-label="Student ID" class="mono">DEN/26/08</td>
+                <td data-label="Continuous /40" class="num">35.0</td>
+                <td data-label="Final /60" class="num">49.2</td>
+                <td data-label="Total" class="num"><strong>84.2</strong></td>
+                <td data-label="Grade"><div class="col-grade"><span class="badge badge--ok">A</span></div></td>
+                <td data-label="Action" class="col-action col-action--empty"><div class="col-action__inner"></div></td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong>Fatima Bello</strong></td>
+                <td data-label="Student ID" class="mono">DEN/26/21</td>
+                <td data-label="Continuous /40" class="num">22.0</td>
+                <td data-label="Final /60" class="num">28.5</td>
+                <td data-label="Total" class="num"><strong>50.5</strong></td>
+                <td data-label="Grade">
+                  <div class="col-grade"><span class="badge badge--warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span>D</span></span></div>
+                </td>
+                <td data-label="Action" class="col-action col-action--empty"><div class="col-action__inner"></div></td>
+              </tr>
+              <tr id="row-adeyemi">
+                <td data-label="Student"><strong>Samuel Adeyemi</strong></td>
+                <td data-label="Student ID" class="mono">DEN/26/03</td>
+                <td data-label="Continuous /40" class="num" id="gb-continuous">18.4</td>
+                <td data-label="Final /60" class="num" id="gb-final">—</td>
+                <td data-label="Total" class="num" id="gb-total">—</td>
+                <td data-label="Grade" id="gb-grade"><div class="col-grade"><span class="badge badge--bad"><svg class="icon" aria-hidden="true"><use href="#i-xCircle"></use></svg><span>Incomplete</span></span></div></td>
+                <td data-label="Action" class="col-action" id="gb-action">
+                  <div class="col-action__inner">
+                    <button class="btn btn--ghost btn--sm" type="button"
+                      aria-label="Resolve Samuel Adeyemi's record" data-open="#resolve-modal" data-resolve-open>
+                      <svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg>
+                      <span>Resolve</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note note--danger" style="margin-top:14px" id="gb-blocker">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div>
+            <p><strong>1 student cannot be submitted.</strong> Samuel Adeyemi has no final score and is below 75%
+              attendance. Resolve his row, or he is submitted as incomplete.</p>
+          </div>
+        </div>
+
+        <div class="note note--ok" style="margin-top:14px" id="gb-resolved" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg>
+          <div>
+            <p id="gb-resolved-text"></p>
+            <p class="hint" style="margin-top:4px">Recorded with your name and the time. The Ministry sees this line
+              when it reviews the submission.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid--2" style="margin-top:16px">
+        <div class="card">
+          <div class="card__head"><h3 class="mb-0">How the total is calculated</h3></div>
+          <dl class="kv text-sm">
+            <dt>Continuous</dt><dd>Four monthly quizzes, best attempts averaged, scaled to 40</dd>
+            <dt>Final exam</dt><dd>Part 1 final exam, scaled to 60</dd>
+            <dt>Total</dt><dd>Continuous + final, rounded to one decimal</dd>
+            <dt>Pass</dt><dd>50% overall and no component below 40%</dd>
+            <dt>Grade bands</dt><dd>A ≥ 80 · B 70–79 · C 60–69 · D 50–59 · F &lt; 50</dd>
+          </dl>
+          <p class="hint">The weighting and pass mark are defaults pending client confirmation (open question #6).</p>
+        </div>
+        <div class="card">
+          <div class="card__head"><h3 class="mb-0">Submission checklist</h3></div>
+          <ul class="list text-sm">
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--ok)"><use href="#i-checkCircle"></use></svg><div>All quiz scores imported</div></li>
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--ok)"><use href="#i-checkCircle"></use></svg><div>Attendance percentages calculated</div></li>
+            <li class="list__item" id="gb-check-row"><svg class="icon" aria-hidden="true" style="color:var(--bad)"><use href="#i-xCircle"></use></svg><div id="gb-check-text">1 incomplete record</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="modal" id="submit-results-modal" role="dialog" aria-modal="true" aria-labelledby="sr-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="sr-title">Submit to the Ministry?</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <p class="text-sm">The gradebook becomes read-only and moves to the Ministry for review. A rejected line
+            returns here with the reviewer’s comment.</p>
+          <div class="note note--danger" id="sr-warn">
+            <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+            <div><p id="sr-warn-text">1 student will be submitted as <strong>incomplete</strong>.</p></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="submit-results-confirm" type="button">Submit gradebook</button>
+            <button class="btn btn--ghost" data-close type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="resolve-modal" role="dialog" aria-modal="true" aria-labelledby="rs-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="rs-title">Resolve Samuel Adeyemi</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <p class="text-sm text-muted" style="margin-top:-8px">DEN/26/03 · continuous 18.4 of 40 · final not recorded</p>
+
+          <h3 class="rs-step">1 · No final examination score</h3>
+          <div role="radiogroup" aria-label="How to handle the missing final score">
+            <label class="rs-choice"><input type="radio" name="rs-mode" value="score" checked>
+              <span>Enter the exam score</span></label>
+            <label class="rs-choice"><input type="radio" name="rs-mode" value="defer">
+              <span>Defer to the next sitting</span></label>
+          </div>
+          <div class="form-field" id="rs-score-field" style="margin-top:6px">
+            <label for="rs-final">Final score out of 60</label>
+            <input class="input" id="rs-final" type="number" min="0" max="60" step="0.1" inputmode="decimal" placeholder="e.g. 41.5">
+            <p class="rs-preview" id="rs-preview">Enter a score to see the new total.</p>
+          </div>
+
+          <h3 class="rs-step">2 · Attendance below the 75% threshold</h3>
+          <p class="text-sm">Attendance is changed only in the register, with a reason and your name.</p>
+          <div class="btn-row">
+            <a class="btn btn--ghost btn--sm" href="instructor-attendance.html">
+              <svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg> Open attendance register
+            </a>
+          </div>
+          <label class="rs-choice" style="margin-top:12px"><input type="checkbox" id="rs-ack">
+            <span>I have reviewed this student’s attendance record</span></label>
+
+          <div class="form-field" style="margin-top:14px">
+            <label for="rs-reason">Reason <span class="text-muted">— stored permanently and shown to the Ministry</span></label>
+            <textarea class="textarea" id="rs-reason" rows="3" placeholder="e.g. Script marked late; mark entered from the signed mark sheet dated 12 Mar 2027."></textarea>
+          </div>
+
+          <p class="rs-error" id="rs-err" hidden></p>
+          <p class="hint">Prototype: saving updates this page only — nothing is stored and nothing is sent.</p>
+
+          <div class="btn-row" style="margin-top:14px">
+            <button class="btn" id="rs-save" type="button">Save resolution</button>
+            <button class="btn btn--ghost" data-close type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/gradebook-resolve.js"></script>
+</body>
+</html>

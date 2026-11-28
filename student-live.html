@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live classes — DentaLearn Student Hub</title>
+<meta name="description" content="Scheduled live Zoom lectures and practical labs, with a one-click join link.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="student-live">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <h1 class="page-title">Live classes &amp; labs</h1>
+      <p class="text-muted text-sm">Join from here to open the Zoom app and record your attendance from the moment you connect.
+        <button class="help" data-help="attendance-auto" aria-label="More information about automatic attendance">?</button></p>
+
+      <div class="card" style="border-left:4px solid var(--brand)">
+        <div class="card__head">
+          <div>
+            <span class="chip chip--live"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg>
+              Live <time data-utc-offset="12" data-fmt="relative">in 12 min</time></span>
+            <h3 style="margin:8px 0 2px">DEN-101 · Periodontal Scaling Demonstration</h3>
+            <p class="text-muted text-sm mb-0">Dr. R. Kulkarni · online · 60 min ·
+              <time data-utc-offset="12" data-fmt="datetime">today</time></p>
+          </div>
+          <span class="badge badge--brand">Required</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-join>
+            <svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg> Join live class
+          </button>
+          <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Meeting ID 842 9104 2219 · passcode 4821</span>
+        </div>
+        <p class="hint" style="margin-top:10px">If Zoom does not open, enter the Meeting ID above.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3 class="mb-0">Next 7 days</h3></div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead>
+              <tr><th>Session</th><th>Course</th><th>Mode</th><th>Starts</th><th>Duration</th><th><span class="sr-only">Action</span></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Session">Dental Radiology — interpretation workshop</td>
+                <td data-label="Course"><span class="mono">DEN-102</span></td>
+                <td data-label="Mode"><span class="badge badge--info">Online</span></td>
+                <td data-label="Starts"><time data-utc-offset="1560" data-fmt="datetime">tomorrow</time></td>
+                <td data-label="Duration" class="num">60 min</td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" data-join>Join</button></td>
+              </tr>
+              <tr>
+                <td data-label="Session">Infection control practical</td>
+                <td data-label="Course"><span class="mono">DEN-103</span></td>
+                <td data-label="Mode"><span class="badge badge--warn">Offline lab</span></td>
+                <td data-label="Starts"><time data-utc-offset="3000" data-fmt="datetime">in 2 days</time></td>
+                <td data-label="Duration" class="num">120 min</td>
+                <td data-label="Action"><span class="text-sm text-muted">Lagos lab · attendance by faculty</span></td>
+              </tr>
+              <tr>
+                <td data-label="Session">Periodontal anatomy — review</td>
+                <td data-label="Course"><span class="mono">DEN-101</span></td>
+                <td data-label="Mode"><span class="badge badge--info">Online</span></td>
+                <td data-label="Starts"><time data-utc-offset="4440" data-fmt="datetime">in 3 days</time></td>
+                <td data-label="Duration" class="num">45 min</td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" data-join>Join</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3 class="mb-0">Past sessions</h3></div>
+        <ul class="list">
+          <li class="list__item">
+            <span class="role-card__icon" style="width:36px;height:36px"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-101 · Gingival anatomy</p>
+              <p class="list__meta">Attended 58 of 60 min · <time data-utc-offset="-5760" data-fmt="date">last week</time></p>
+            </div>
+            <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Present</span></span>
+          </li>
+          <li class="list__item">
+            <span class="role-card__icon" style="width:36px;height:36px"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-102 · Intraoral technique</p>
+              <p class="list__meta">Attended 51 of 60 min · recording available</p>
+            </div>
+            <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Present</span></span>
+          </li>
+          <li class="list__item">
+            <span class="role-card__icon" style="width:36px;height:36px"><svg class="icon" aria-hidden="true"><use href="#i-wifiOff"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-103 · Sterilisation walkthrough</p>
+              <p class="list__meta">Joined 18 of 60 min</p>
+            </div>
+            <span class="badge badge--bad"><svg class="icon" aria-hidden="true"><use href="#i-xCircle"></use></svg><span>Below 75%</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="modal" id="join-modal" role="dialog" aria-modal="true" aria-labelledby="join-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="join-title">Opening Zoom…</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <p class="text-sm">The server registers you and returns a personal link that opens the Zoom app. This prototype
+            cannot launch Zoom.</p>
+          <dl class="kv text-sm">
+            <dt>Meeting ID</dt><dd class="mono">842 9104 2219</dd>
+            <dt>Passcode</dt><dd class="mono">4821</dd>
+            <dt>Registrant</dt><dd>Amina Okafor · DEN/2026/014</dd>
+          </dl>
+          <div class="btn-row">
+            <a class="btn" href="student-classroom.html">
+              <svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg> Join now
+            </a>
+            <button class="btn btn--ghost" data-close>Copy meeting details</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

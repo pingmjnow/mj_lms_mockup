@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam runner — DentaLearn Student Hub</title>
+<meta name="description" content="24-question quiz: single choice, select-all, ordering, image identification, a short video clip and click-the-image questions.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="student-exam">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+
+      <div class="exam-head">
+        <div class="exam-head__row">
+          <h1 class="exam-head__title">DEN-102 · Dental Radiology — monthly quiz #3</h1>
+          <span class="badge badge--warn" id="tab-count">
+            <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span>Tab switches: 0/3</span>
+          </span>
+          <div class="exam-timer" id="exam-timer" role="timer" aria-live="off">45:00</div>
+        </div>
+
+        <div class="exam-foot">
+          <div class="exam-foot__nav" role="group" aria-label="Move between questions">
+            <button class="btn btn--ghost btn--sm" id="prev-btn" type="button"><span class="arw" aria-hidden="true">&larr;</span> Previous</button>
+            <button class="btn btn--ghost btn--sm" id="palette-toggle" type="button" aria-controls="palette" aria-expanded="false">
+              <svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg><span class="exam-foot__qtext">Questions</span>
+            </button>
+            <button class="btn btn--ghost btn--sm" id="next-btn" type="button">Next <span class="arw" aria-hidden="true">&rarr;</span></button>
+          </div>
+          <button class="btn btn--accent" id="submit-btn" type="button">Submit</button>
+        </div>
+      </div>
+
+      <div class="exam">
+        <div class="exam__main">
+          <div id="q-stage"></div>
+        </div>
+
+        <aside class="palette" id="palette" aria-label="Question palette">
+          <div class="row row--between" style="margin-bottom:10px">
+            <strong class="text-sm">24 questions</strong>
+            <span class="text-sm text-muted num" id="saved-count">0 / 24 saved</span>
+          </div>
+          <div class="palette__grid" id="palette-grid"></div>
+          <div class="palette__legend">
+            <span><span class="badge badge--ok" style="font-size:.7rem">Saved</span> <span class="legend__desc">answer stored</span></span>
+            <span><span class="badge badge--warn" style="font-size:.7rem">Flagged</span> <span class="legend__desc">revisit later</span></span>
+            <span><span class="badge" style="font-size:.7rem">Empty</span> <span class="legend__desc">not answered</span></span>
+          </div>
+          <hr class="divider">
+          <p class="hint palette__hint" style="margin:0 0 10px">The timer runs on the server and cannot be paused.</p>
+          <div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap">
+            <button class="btn btn--ghost btn--sm" id="sim-tab" type="button" style="flex:1 1 auto;min-width:0">Simulate tab switch (demo)</button>
+            <button class="help" type="button" data-help="tab-switch-demo" style="flex:0 0 auto"
+              aria-label="What this demo button does">?</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="modal" id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="submit-title">Submit the quiz?</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <p class="text-sm">You have answered <strong id="submit-answered">0</strong> questions and left
+            <strong id="submit-unanswered">24</strong> unanswered. Once submitted, the attempt cannot be reopened.</p>
+          <div class="note note--warn">
+            <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+            <div><p>Unanswered questions score zero. In this prototype nothing is graded.</p></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--danger" id="confirm-submit" type="button">Submit now</button>
+            <button class="btn btn--ghost" data-close type="button">Keep working</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/exam-data.js"></script>
+<script src="assets/js/exam-figures.js"></script>
+<script src="assets/js/exam-runner.js"></script>
+</body>
+</html>

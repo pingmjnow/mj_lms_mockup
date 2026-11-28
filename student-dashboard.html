@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — DentaLearn Student Hub</title>
+<meta name="description" content="Student dashboard: next live class, pending assessments, attendance and materials.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="student-dashboard">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+
+      <div class="page-head">
+        <h1 class="page-title">Good morning, Amina</h1>
+        <p>Semester 1 (Part 1) · Batch 2026/2027</p>
+      </div>
+
+      <!-- next action is the hero of this page -->
+      <section class="card" style="padding:0;overflow:hidden;margin-bottom:16px">
+        <div class="hero-split">
+
+          <aside class="hero-split__side" aria-labelledby="dash-ann-h">
+            <div class="hero-split__head">
+              <span class="hero-split__icon"><svg class="icon" aria-hidden="true"><use href="#i-announce"></use></svg></span>
+              <h2 id="dash-ann-h">Announcements</h2>
+            </div>
+            <p class="hero-split__title">Thursday’s practical moves to Lab 2</p>
+            <p class="hero-split__meta">Administration ·
+              <time data-utc-offset="-2880" data-fmt="relative">2 days ago</time></p>
+            <p class="hero-split__excerpt">Moves to Lab 2 while the compressor is serviced — same tutor,
+              same time.</p>
+            <div class="hero-split__foot">
+              <a class="hero-split__more" href="student-announcements.html">
+                <span>View more</span>
+                <span class="hero-split__arrow" aria-hidden="true">
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrowRight"></use></svg>
+                </span>
+              </a>
+            </div>
+          </aside>
+
+          <div class="hero-split__main">
+            <div class="row" style="gap:8px;margin-bottom:10px">
+              <span class="chip chip--live" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#B9F2D8">
+                <svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg> Live
+                <time data-utc-offset="12" data-fmt="relative">in 12 min</time>
+              </span>
+              <span style="font-size:.8rem;color:#B7D3D4">60 minutes · Zoom</span>
+            </div>
+            <h2 style="font-size:1.3rem;margin:0 0 4px;letter-spacing:-.02em;color:#fff">DEN-101 · Periodontal scaling demonstration</h2>
+            <p style="margin:0;color:#C6DEDF;font-size:.9rem">Dr. R. Kulkarni ·
+              starts <time data-utc-offset="12" data-fmt="time">10:00 AM</time></p>
+            <div class="row" style="gap:10px;margin-top:18px">
+              <a class="btn btn--accent" href="student-classroom.html">
+                <svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg> Join live class
+              </a>
+              <span class="chip" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#D6E7E8">Meeting ID 842 9104 2219</span>
+            </div>
+            <p style="margin:12px 0 0;font-size:.79rem;color:#A9C8CA">Attendance is automatic.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid grid--3 section">
+        <div class="stat">
+          <div class="stat__top">
+            <span class="stat__icon"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg></span>
+            <p class="stat__label">Attendance
+              <button class="help" data-help="attendance-75" aria-label="More information about the attendance rule">?</button>
+            </p>
+          </div>
+          <p class="stat__value">88.5%</p>
+          <p class="stat__sub">Minimum to sit finals: 75%</p>
+        </div>
+        <div class="stat">
+          <div class="stat__top">
+            <span class="stat__icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg></span>
+            <p class="stat__label">Pending assessments</p>
+          </div>
+          <p class="stat__value">1</p>
+          <p class="stat__sub">DEN-102 quiz closes <time data-utc-offset="4320" data-fmt="relative">in 3 days</time></p>
+        </div>
+        <div class="stat">
+          <div class="stat__top">
+            <span class="stat__icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
+            <p class="stat__label">Average quiz score</p>
+          </div>
+          <p class="stat__value">78%</p>
+          <p class="stat__sub">4 assessments completed</p>
+        </div>
+      </div>
+
+      <div class="grid grid--main-side section">
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h3 class="mb-0">Recent materials</h3>
+              <p class="card__hint">DEN-101 &amp; DEN-102</p>
+            </div>
+            <a class="text-sm" href="student-courses.html">All materials</a>
+          </div>
+          <ul class="rows">
+            <li class="row-item">
+              <span class="row-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span>
+              <div class="row-item__body">
+                <p class="row-item__title">Radiograph chart 04 — periapical series</p>
+                <p class="row-item__meta">WebP · 212 KB · added <time data-utc-offset="-2880" data-fmt="relative">2 days ago</time></p>
+              </div>
+              <div class="row-item__end"><a class="btn btn--ghost btn--sm" href="student-courses.html">View</a></div>
+            </li>
+            <li class="row-item">
+              <span class="row-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></span>
+              <div class="row-item__body">
+                <p class="row-item__title">Oral hygiene instruction — lecture notes</p>
+                <p class="row-item__meta">PDF · 1.4 MB · 24 pages</p>
+              </div>
+              <div class="row-item__end"><a class="btn btn--ghost btn--sm" href="student-courses.html">Download</a></div>
+            </li>
+            <li class="row-item">
+              <span class="row-item__icon"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg></span>
+              <div class="row-item__body">
+                <p class="row-item__title">Session recording — periodontal anatomy</p>
+                <p class="row-item__meta">58 min · available until end of semester</p>
+              </div>
+              <div class="row-item__end"><a class="btn btn--ghost btn--sm" href="student-courses.html">Open</a></div>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card__head">
+              <div><h3 class="mb-0">Next assessment</h3>
+                <p class="card__hint">DEN-102 · Dental Radiology</p></div>
+            </div>
+            <p class="text-muted text-sm" style="margin-bottom:12px">Monthly quiz #3 · 24 questions · 45 minutes</p>
+            <dl class="kv" style="margin-bottom:16px">
+              <dt>Closes</dt><dd><time data-utc-offset="4320" data-fmt="datetime">Fri 28 Nov · 5:00 PM</time></dd>
+              <dt>Attempts</dt><dd>1 of 1</dd>
+              <dt>Pass mark</dt><dd>50%</dd>
+            </dl>
+            <a class="btn btn--block" href="student-exam.html">Start quiz <svg class="icon" aria-hidden="true"><use href="#i-arrowRight"></use></svg></a>
+            <p class="hint">The timer starts on the server when you open the quiz.</p>
+          </div>
+
+          <div class="card">
+            <div class="card__head"><div><h3 class="mb-0">Attendance by course</h3></div></div>
+            <div class="stack-sm">
+              <div>
+                <div class="row row--between text-sm"><span>DEN-101</span><strong class="num">94%</strong></div>
+                <div class="meter"><div class="meter__fill meter__fill--ok" style="width:94%"></div></div>
+              </div>
+              <div>
+                <div class="row row--between text-sm"><span>DEN-102</span><strong class="num">86%</strong></div>
+                <div class="meter"><div class="meter__fill meter__fill--ok" style="width:86%"></div></div>
+              </div>
+              <div>
+                <div class="row row--between text-sm"><span>DEN-103</span><strong class="num">72%</strong></div>
+                <div class="meter"><div class="meter__fill meter__fill--warn" style="width:72%"></div></div>
+              </div>
+            </div>
+            <p class="hint">DEN-103 is below the 75% threshold — attend the next two labs.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

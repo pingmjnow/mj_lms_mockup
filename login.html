@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — DentaLearn</title>
+<meta name="description" content="Sign in to DentaLearn. Prototype screen — no credentials are checked.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="login" data-chrome="public">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-header-slot"></div>
+
+<main id="main" class="site-main" tabindex="-1">
+  <div style="padding:32px 0;max-width:420px;margin:0 auto">
+    <div class="card">
+      <h1 style="font-size:1.3rem">Sign in</h1>
+      <p class="text-muted text-sm">Any email opens the Student Hub in this prototype. In the live system, sign-in
+        checks your role and keeps one device active during exams.</p>
+
+      <form onsubmit="return false">
+        <div class="form-field">
+          <label for="email">University email</label>
+          <input class="input" id="email" type="email" value="amina.okafor@student.example.edu" autocomplete="username">
+        </div>
+        <div class="form-field">
+          <label for="pw">Password</label>
+          <input class="input" id="pw" type="password" value="prototype-only" autocomplete="current-password">
+          <p class="hint">Prototype: nothing is validated and nothing leaves your browser.</p>
+        </div>
+        <button class="btn btn--block" type="button" data-login-role="student">
+          Sign in <svg class="icon" aria-hidden="true"><use href="#i-arrowRight"></use></svg>
+        </button>
+      </form>
+
+      <p class="text-sm" style="text-align:center;margin:14px 0 0">
+        <a href="#">Forgot password?</a>
+      </p>
+    </div>
+
+    <div class="note" style="margin-top:16px">
+      <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+      <div><p>Roles are enforced by the server in production, not by hiding links.</p></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <a class="rail-brand" href="index.html" style="padding:0 0 12px">
+        <span class="rail-brand__mark"><svg class="icon" aria-hidden="true"><use href="#i-tooth"></use></svg></span>
+        <span class="rail-brand__text">
+          <span class="rail-brand__name">ABC Dental University</span>
+          <span class="rail-brand__sub">Delivered by DentaLearn</span>
+        </span>
+      </a>
+      <p class="text-muted" style="font-size:.82rem;max-width:34ch">Diploma in Dental and Preventive Care, delivered
+        with the Ministry of Health.</p>
+    </div>
+    <div>
+      <h3>Programme</h3>
+      <ul>
+        <li><a href="index.html#curriculum">Curriculum</a></li>
+        <li><a href="verify.html">Verify a certificate</a></li>
+        <li><a href="screens.html">Reviewer map</a></li>
+        <li><a href="help.html">Prototype help</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact &amp; legal</h3>
+      <ul>
+        <li><a href="mailto:admissions@example.edu">admissions@example.edu</a></li>
+        <li><a href="privacy.html">Privacy &amp; data hosting</a></li>
+        <li>Mon–Fri, 09:00–17:00 WAT</li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__base">ABC Dental University · Delivered on DentaLearn · Prototype with sample data — not a live service</div>
+</footer>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

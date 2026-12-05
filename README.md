@@ -1,5 +1,11 @@
 # DentaLearn — Milestone 0 clickable prototype
 
+> **Which version am I looking at?**
+> * **`/v2/`** — the **current** mockup (35 screens, re-baselined). This is the link to send a reviewer:
+>   `https://pingmjnow.github.io/mj_lms_mockup/v2/`
+> * **`/`** (this folder) — the **previous** prototype, kept so links already shared with the client
+>   keep working. Do not update it; new work goes into `v2/`.
+
 A self-contained, zero-build prototype of the Phase 1 screens for the
 **Diploma in Dental and Preventive Care** (ABC Dental University · DentaLearn).
 

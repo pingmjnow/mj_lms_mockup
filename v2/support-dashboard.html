@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support &amp; operations — DentaLearn Support</title>
+<meta name="description" content="Platform operations for DentaLearn support staff: queue health, failed jobs, monitoring and audited support access.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="support-dashboard">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between">
+        <div>
+          <h1 class="page-title mb-0">Support &amp; operations</h1>
+          <p class="text-muted text-sm mb-0">Platform staff only · every action here is logged</p>
+        </div>
+        <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>All services operational</span></span>
+      </div>
+
+      <div class="note" style="margin-top:12px">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+        <div><p class="mb-0"><strong>This is not a university role.</strong> IT support works under a platform-staff flag, not a
+          business role. Support can <strong>impersonate a student</strong> — view their portal as them — but only read-only,
+          time-limited, with a written reason, and with every action copied to the audit trail the university can read.</p></div>
+      </div>
+
+      <div class="grid grid--3 section" style="margin-top:16px">
+        <div class="stat">
+          <p class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg> Queue</p>
+          <p class="stat__value">3</p>
+          <p class="stat__sub">jobs running · 0 failed</p>
+        </div>
+        <div class="stat">
+          <p class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg> Recordings</p>
+          <p class="stat__value">1</p>
+          <p class="stat__sub">failed download · retry available</p>
+        </div>
+        <div class="stat">
+          <p class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> Email</p>
+          <p class="stat__value">2</p>
+          <p class="stat__sub">bounced addresses this week</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div><h3 class="mb-0">Needs attention</h3><p class="card__hint">Newest first</p></div>
+          <span class="badge badge--warn">3 items</span>
+        </div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead><tr><th>What</th><th>Detail</th><th>When</th><th>State</th><th><span class="sr-only">Action</span></th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="What"><strong>Recording download</strong></td>
+                <td data-label="Detail">DEN-101 · 25 Nov · Zoom returned 502</td>
+                <td data-label="When" class="num"><time data-utc-offset="-180" data-fmt="relative">3 hours ago</time></td>
+                <td data-label="State"><span class="badge badge--bad"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span>Failed</span></span></td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" type="button" data-retry>Retry</button></td>
+              </tr>
+              <tr>
+                <td data-label="What"><strong>Activation email</strong></td>
+                <td data-label="Detail">DEN/2026/021 · mailbox does not exist</td>
+                <td data-label="When" class="num"><time data-utc-offset="-1440" data-fmt="relative">yesterday</time></td>
+                <td data-label="State"><span class="badge badge--warn"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span>Bounced</span></span></td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" type="button" onclick="DL.toast('One-time activation code issued to the coordinator (simulated)')">Issue code</button></td>
+              </tr>
+              <tr>
+                <td data-label="What"><strong>Stuck attempt</strong></td>
+                <td data-label="Detail">DEN-102 quiz · attempt expired without submission</td>
+                <td data-label="When" class="num"><time data-utc-offset="-2880" data-fmt="relative">2 days ago</time></td>
+                <td data-label="State"><span class="badge badge--warn"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>Review</span></span></td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" type="button" onclick="DL.toast('Attempt record opened (simulated)')">Inspect</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h3 class="mb-0">Is everything working?</h3>
+            <p class="card__hint">Checked every 30 seconds · all times GMT</p>
+          </div>
+          <span class="badge badge--ok" id="svc-overall">
+            <svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>All systems normal</span>
+          </span>
+        </div>
+
+        <div class="svc-summary">
+          <div class="svc-summary__item">
+            <span class="svc-summary__value">99.98%</span>
+            <span class="svc-summary__label">Uptime, last 30 days</span>
+          </div>
+          <div class="svc-summary__item">
+            <span class="svc-summary__value">240 ms</span>
+            <span class="svc-summary__label">Typical response time</span>
+          </div>
+          <div class="svc-summary__item">
+            <span class="svc-summary__value">0</span>
+            <span class="svc-summary__label">Open incidents</span>
+          </div>
+        </div>
+
+        <div class="svc-grid">
+          <button class="svc-tile" type="button" data-svc="app" aria-pressed="true">
+            <span class="svc-tile__top"><span class="svc-tile__name">Application</span><span class="badge badge--ok">OK</span></span>
+            <span class="svc-tile__metric">240 ms typical</span>
+            <span class="spark" data-spark="app" aria-hidden="true"></span>
+          </button>
+          <button class="svc-tile" type="button" data-svc="db" aria-pressed="false">
+            <span class="svc-tile__top"><span class="svc-tile__name">Database</span><span class="badge badge--ok">OK</span></span>
+            <span class="svc-tile__metric">18 ms queries</span>
+            <span class="spark" data-spark="db" aria-hidden="true"></span>
+          </button>
+          <button class="svc-tile" type="button" data-svc="storage" aria-pressed="false">
+            <span class="svc-tile__top"><span class="svc-tile__name">Storage</span><span class="badge badge--ok">OK</span></span>
+            <span class="svc-tile__metric">18.2 of 100 GB</span>
+            <span class="spark" data-spark="storage" aria-hidden="true"></span>
+          </button>
+          <button class="svc-tile" type="button" data-svc="cdn" aria-pressed="false">
+            <span class="svc-tile__top"><span class="svc-tile__name">CDN / edge</span><span class="badge badge--ok">OK</span></span>
+            <span class="svc-tile__metric">94% cache hits</span>
+            <span class="spark" data-spark="cdn" aria-hidden="true"></span>
+          </button>
+          <button class="svc-tile" type="button" data-svc="email" aria-pressed="false">
+            <span class="svc-tile__top"><span class="svc-tile__name">Email</span><span class="badge badge--ok">OK</span></span>
+            <span class="svc-tile__metric">99.8% delivered</span>
+            <span class="spark" data-spark="email" aria-hidden="true"></span>
+          </button>
+          <button class="svc-tile" type="button" data-svc="zoom" aria-pressed="false">
+            <span class="svc-tile__top"><span class="svc-tile__name">Zoom webhooks</span><span class="badge badge--ok">OK</span></span>
+            <span class="svc-tile__metric">5 s average delay</span>
+            <span class="spark" data-spark="zoom" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <p class="hint">Select a service to see its last 24 hours below. The university has no IT team, so an alert
+          reaches us before anyone has to phone in.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h3 class="mb-0">Service details</h3>
+            <p class="card__hint">Last 24 hours · hover a point for the exact value</p>
+          </div>
+        </div>
+        <div class="svc-detail">
+          <nav class="svc-nav" aria-label="Choose a service">
+            <button class="svc-nav__item" type="button" data-svc-tab="app" aria-pressed="true">Application</button>
+            <button class="svc-nav__item" type="button" data-svc-tab="db" aria-pressed="false">Database</button>
+            <button class="svc-nav__item" type="button" data-svc-tab="storage" aria-pressed="false">Storage</button>
+            <button class="svc-nav__item" type="button" data-svc-tab="cdn" aria-pressed="false">CDN / edge</button>
+            <button class="svc-nav__item" type="button" data-svc-tab="email" aria-pressed="false">Email</button>
+            <button class="svc-nav__item" type="button" data-svc-tab="zoom" aria-pressed="false">Zoom webhooks</button>
+          </nav>
+          <div class="svc-panel">
+            <div class="svc-panel__head">
+              <div>
+                <h4 class="svc-panel__title" id="svc-title">Application response time</h4>
+                <p class="svc-panel__caption" id="svc-caption">Lower is better · alarm above 300 ms</p>
+              </div>
+              <span class="badge badge--ok" id="svc-state">Normal</span>
+            </div>
+            <svg class="chart" id="svc-chart" viewBox="0 0 600 200" role="img" aria-labelledby="svc-chart-title">
+              <title id="svc-chart-title">Application response time over the last 24 hours</title>
+            </svg>
+            <p class="svc-panel__note" id="svc-note">Response time stayed between 195 and 260 ms. The busiest hour
+              was just after 14:00 GMT.</p>
+            <div class="svc-axis"><span>24 hours ago</span><span>12 hours ago</span><span>Now</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3 class="mb-0">Exam-day readiness</h3></div>
+        <ul class="list text-sm">
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-checkCircle"></use></svg><div>Exam window opens in 2 days · 35 students eligible</div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-checkCircle"></use></svg><div>Backup verified this morning · restore test last month</div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-checkCircle"></use></svg><div>Load test at 150 concurrent users passing</div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-alert"></use></svg><div>Staging penetration-test findings closed · report on file</div></li>
+        </ul>
+        <p class="hint">Standby cover is scheduled for the exam window under the support agreement.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div><h3 class="mb-0">View as another user — support impersonation</h3>
+            <p class="card__hint">The sanctioned way to see someone's screens · read-only · reason required</p></div>
+          <span class="badge badge--warn"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg><span>Audited</span></span>
+        </div>
+        <p class="text-sm text-muted">Use this when a student or a tutor reports something the queue cannot explain — an
+          answer that did not save, a class that will not start, a gradebook that will not submit. You see the portal
+          exactly as they see it, but you cannot change anything as them.</p>
+        <div class="imp-roles" role="group" aria-label="Choose the type of person to view as">
+          <label class="imp-role is-on"><input type="radio" name="imp-role" value="student" checked><span>Student</span></label>
+          <label class="imp-role"><input type="radio" name="imp-role" value="faculty"><span>Faculty</span></label>
+          <label class="imp-role"><input type="radio" name="imp-role" value="coordinator"><span>Coordinator</span></label>
+        </div>
+        <p class="hint" style="margin-top:-4px">Administrator accounts cannot be impersonated — contact the platform lead instead.</p>
+        <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end">
+          <div class="form-field" style="flex:1;min-width:220px;margin-bottom:0">
+            <label for="s-search" id="s-label">Student ID or email</label>
+            <input class="input" id="s-search" placeholder="e.g. DEN/2026/014">
+          </div>
+          <button class="btn" type="button" data-impersonate>
+            <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg> View as this person
+          </button>
+        </div>
+        <p class="hint">Nothing is silent: the student sees that support viewed their account, and the university's
+          audit page lists who, when and why.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div><h3 class="mb-0">Recent support actions</h3><p class="card__hint">Append-only</p></div>
+        </div>
+        <ul class="list text-sm">
+          <li class="list__item">
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">Session unlocked — Samuel Adeyemi</p>
+              <p class="list__meta">Reason: signed in on a second lab machine · R. Menon ·
+                <time data-utc-offset="-120" data-fmt="datetime">2 hours ago</time></p>
+            </div>
+          </li>
+          <li class="list__item">
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">Activation email re-sent — Fatima Bello</p>
+              <p class="list__meta">Reason: first link expired · R. Menon ·
+                <time data-utc-offset="-1500" data-fmt="datetime">yesterday</time></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="modal" id="imp-modal" role="dialog" aria-modal="true" aria-labelledby="imp-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="imp-title">View as <span id="imp-target">this person</span>?</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <p class="text-sm">You are about to open the <strong id="imp-role-label">student</strong> portal as this
+            person. This is impersonation, not a normal sign-in.</p>
+          <p class="text-sm" style="margin-bottom:6px"><strong>What will happen</strong></p>
+          <ul class="list text-sm">
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-lock"></use></svg><div>The portal opens <strong>read-only</strong> — you cannot submit work, change marks, sign anything or send messages as them.</div></li>
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-clock"></use></svg><div>The session ends automatically after <strong>30 minutes</strong>, or when you press <strong>End session</strong>.</div></li>
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-eye"></use></svg><div>The person you are viewing sees a notice that support viewed their account, with the date and time.</div></li>
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-shield"></use></svg><div>Your name, the time, your written reason and the pages you open are stored permanently.</div></li>
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-checkCircle"></use></svg><div>The university's audit page lists the session. It cannot be deleted.</div></li>
+          </ul>
+          <div class="form-field">
+            <label for="imp-reason">Reason (required)</label>
+            <textarea class="input" id="imp-reason" rows="2" placeholder="e.g. Student reports an answer did not save"></textarea>
+            <p class="hint" id="imp-error" hidden style="color:var(--bad)">Write a reason before starting the session.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="button" id="imp-confirm">Start read-only session</button>
+            <button class="btn btn--ghost" data-close type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/support.js"></script>
+</body>
+</html>

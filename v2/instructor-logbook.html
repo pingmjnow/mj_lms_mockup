@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logbook verification — DentaLearn Faculty</title>
+<meta name="description" content="Verify student clinical logbook entries and competency levels.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="instructor-logbook">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between">
+        <div>
+          <h1 class="page-title mb-0">Logbook verification</h1>
+          <p class="text-muted text-sm mb-0">Clinical entries waiting for a supervisor's signature.</p>
+        </div>
+        <span class="badge badge--warn"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>7 pending</span></span>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card__head">
+          <div><h3 class="mb-0">Pending entries</h3>
+            <p class="card__hint">Oldest first · a rejection always needs a reason</p></div>
+        </div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead><tr><th>Student</th><th>Date</th><th>Procedure</th><th>Competency</th><th>Participation</th><th><span class="sr-only">Action</span></th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Student"><strong>Amina Okafor</strong><br><span class="text-muted text-sm mono">DEN/2026/014</span></td>
+                <td data-label="Date" class="num">25 Nov</td>
+                <td data-label="Procedure">Supragingival scaling</td>
+                <td data-label="Competency">C-07 · Scaling</td>
+                <td data-label="Participation">Performed under supervision</td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" type="button" data-open="#verify-modal">Review</button></td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong>Chinedu Eze</strong><br><span class="text-muted text-sm mono">DEN/2026/008</span></td>
+                <td data-label="Date" class="num">25 Nov</td>
+                <td data-label="Procedure">Fluoride varnish application</td>
+                <td data-label="Competency">C-11 · Prevention</td>
+                <td data-label="Participation">Performed with minimal supervision</td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" type="button" data-open="#verify-modal">Review</button></td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong>Fatima Bello</strong><br><span class="text-muted text-sm mono">DEN/2026/021</span></td>
+                <td data-label="Date" class="num">24 Nov</td>
+                <td data-label="Procedure">Radiograph mounting</td>
+                <td data-label="Competency">C-04 · Imaging</td>
+                <td data-label="Participation">Assisted</td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" type="button" data-open="#verify-modal">Review</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="card__head"><h3 class="mb-0">Competency progress — this batch</h3></div>
+          <div class="stack-sm">
+            <div>
+              <div class="row row--between text-sm"><span>C-02 Infection control</span><strong class="num">35 / 35</strong></div>
+              <div class="meter"><div class="meter__fill meter__fill--ok" style="width:100%"></div></div>
+            </div>
+            <div>
+              <div class="row row--between text-sm"><span>C-04 Imaging</span><strong class="num">30 / 35</strong></div>
+              <div class="meter"><div class="meter__fill meter__fill--ok" style="width:86%"></div></div>
+            </div>
+            <div>
+              <div class="row row--between text-sm"><span>C-07 Scaling</span><strong class="num">18 / 35</strong></div>
+              <div class="meter"><div class="meter__fill meter__fill--warn" style="width:51%"></div></div>
+            </div>
+            <div>
+              <div class="row row--between text-sm"><span>C-11 Prevention</span><strong class="num">26 / 35</strong></div>
+              <div class="meter"><div class="meter__fill meter__fill--ok" style="width:74%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__head"><h3 class="mb-0">How verification works</h3></div>
+          <ul class="list text-sm">
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-eye"></use></svg><div>A student can log a procedure but cannot mark it achieved</div></li>
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-checkCircle"></use></svg><div>Only a supervisor can confirm the participation level</div></li>
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-lock"></use></svg><div>A rejection keeps the original entry and stores the reason</div></li>
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-shield"></use></svg><div>No patient-identifiable data is recorded</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="modal" id="verify-modal" role="dialog" aria-modal="true" aria-labelledby="verify-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="verify-title">Verify entry</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <dl class="kv text-sm">
+            <dt>Student</dt><dd>Amina Okafor · DEN/2026/014</dd>
+            <dt>Procedure</dt><dd>Supragingival scaling</dd>
+            <dt>Competency</dt><dd>C-07 · Scaling</dd>
+            <dt>Logged level</dt><dd>Performed under supervision</dd>
+          </dl>
+          <div class="form-field">
+            <label for="v-level">Confirmed level</label>
+            <select class="select" id="v-level">
+              <option>Observed</option>
+              <option>Assisted</option>
+              <option selected>Performed under supervision</option>
+              <option>Performed with minimal supervision</option>
+              <option>Competency achieved</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="v-note">Note <span class="text-muted">(required if rejecting)</span></label>
+            <textarea class="input" id="v-note" rows="2"></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="button" data-close onclick="DL.toast('Entry verified (simulated)')">Verify</button>
+            <button class="btn btn--ghost" type="button" data-close onclick="DL.toast('Entry returned with a reason (simulated)')">Return</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

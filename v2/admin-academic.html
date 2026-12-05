@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic setup — DentaLearn Admin</title>
+<meta name="description" content="Programmes, batches, semesters, courses and the academic calendar.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="admin-academic">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between">
+        <div>
+          <h1 class="page-title mb-0">Academic setup</h1>
+          <p class="text-muted text-sm mb-0">The two-year programme, its batches, semesters and courses</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn--ghost btn--sm" data-open="#add-modal" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add course
+          </button>
+          <button class="btn btn--sm" data-open="#add-modal" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> New batch
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid--2" style="margin-top:16px">
+        <div class="card">
+          <div class="card__head">
+            <div><h3 class="mb-0">Programme</h3><p class="card__hint">Public catalogue entry</p></div>
+            <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>Published</span></span>
+          </div>
+          <dl class="kv">
+            <dt>Code</dt><dd class="mono">DDPC-2Y</dd>
+            <dt>Title</dt><dd>Diploma in Dental Hygiene &amp; Preventive Care</dd>
+            <dt>Duration</dt><dd>24 months · 4 semesters</dd>
+            <dt>Awarding body</dt><dd>ABC Dental University</dd>
+            <dt>Country</dt><dd>Republic of Liberia</dd>
+          </dl>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div><h3 class="mb-0">Active batch</h3><p class="card__hint">2026/2027 · Semester 1</p></div>
+            <span class="badge badge--brand">35 students</span>
+          </div>
+          <dl class="kv">
+            <dt>Starts</dt><dd><time data-utc="2026-09-01T00:00:00Z" data-fmt="date">1 Sep 2026</time></dd>
+            <dt>Ends</dt><dd><time data-utc="2028-08-31T00:00:00Z" data-fmt="date">31 Aug 2028</time></dd>
+            <dt>Semester</dt><dd>Semester 1 (Part 1)</dd>
+            <dt>Next intake</dt><dd>2027/2028 · opens <time data-utc="2027-09-06T00:00:00Z" data-fmt="date">6 Sep 2027</time></dd>
+            <dt>Time zone basis</dt><dd>All stored in UTC; displayed per viewer</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div><h3 class="mb-0">Semesters</h3><p class="card__hint">Part 1 = Year 1 · Part 2 = Year 2</p></div>
+        </div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead><tr><th>Term</th><th>Title</th><th>Part</th><th>Starts</th><th>Ends</th><th>Courses</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Term" class="num">1</td>
+                <td data-label="Title"><strong>Foundations</strong></td>
+                <td data-label="Part"><span class="badge badge--brand">Part 1</span></td>
+                <td data-label="Starts"><time data-utc="2026-09-01T00:00:00Z" data-fmt="date">1 Sep 2026</time></td>
+                <td data-label="Ends"><time data-utc="2026-12-20T00:00:00Z" data-fmt="date">20 Dec 2026</time></td>
+                <td data-label="Courses" class="num">3</td>
+              </tr>
+              <tr>
+                <td data-label="Term" class="num">2</td>
+                <td data-label="Title"><strong>Materials &amp; Technique</strong></td>
+                <td data-label="Part"><span class="badge badge--brand">Part 1</span></td>
+                <td data-label="Starts"><time data-utc="2027-01-12T00:00:00Z" data-fmt="date">12 Jan 2027</time></td>
+                <td data-label="Ends"><time data-utc="2027-05-15T00:00:00Z" data-fmt="date">15 May 2027</time></td>
+                <td data-label="Courses" class="num">3</td>
+              </tr>
+              <tr>
+                <td data-label="Term" class="num">3</td>
+                <td data-label="Title"><strong>Preventive Dentistry</strong></td>
+                <td data-label="Part"><span class="badge badge--info">Part 2</span></td>
+                <td data-label="Starts"><time data-utc="2027-09-06T00:00:00Z" data-fmt="date">6 Sep 2027</time></td>
+                <td data-label="Ends"><time data-utc="2027-12-19T00:00:00Z" data-fmt="date">19 Dec 2027</time></td>
+                <td data-label="Courses" class="num">3</td>
+              </tr>
+              <tr>
+                <td data-label="Term" class="num">4</td>
+                <td data-label="Title"><strong>Clinical Chairside Care</strong></td>
+                <td data-label="Part"><span class="badge badge--info">Part 2</span></td>
+                <td data-label="Starts"><time data-utc="2028-01-11T00:00:00Z" data-fmt="date">11 Jan 2028</time></td>
+                <td data-label="Ends"><time data-utc="2028-06-30T00:00:00Z" data-fmt="date">30 Jun 2028</time></td>
+                <td data-label="Courses" class="num">3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h3 class="mb-0">Semester 1 courses — 2026/2027</h3>
+            <p class="card__hint">Instructor assignment and weighting for this batch</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--ghost btn--sm" type="button" data-open="#copy-modal">
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> Copy from a batch
+            </button>
+          </div>
+        </div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead><tr><th>Code</th><th>Title</th><th>Instructor</th><th class="num">Continuous</th><th class="num">Final</th><th>Students</th><th><span class="sr-only">Action</span></th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Code" class="mono">DEN-101</td>
+                <td data-label="Title"><strong>Oral Anatomy &amp; Dental Histology</strong></td>
+                <td data-label="Instructor">Dr. R. Kulkarni</td>
+                <td data-label="Continuous" class="num">40%</td>
+                <td data-label="Final" class="num">60%</td>
+                <td data-label="Students" class="num">35</td>
+                <td data-label="Action">
+                  <button class="linkbtn" type="button" data-open="#course-modal">Change</button>
+                  <span class="text-muted" aria-hidden="true"> · </span>
+                  <button class="linkbtn" type="button" data-open="#hist-modal">History</button>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Code" class="mono">DEN-102</td>
+                <td data-label="Title"><strong>Dental Radiology &amp; Imaging</strong></td>
+                <td data-label="Instructor">Dr. S. Adeyemi</td>
+                <td data-label="Continuous" class="num">40%</td>
+                <td data-label="Final" class="num">60%</td>
+                <td data-label="Students" class="num">35</td>
+                <td data-label="Action">
+                  <button class="linkbtn" type="button" data-open="#course-modal">Change</button>
+                  <span class="text-muted" aria-hidden="true"> · </span>
+                  <button class="linkbtn" type="button" data-open="#hist-modal">History</button>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Code" class="mono">DEN-103</td>
+                <td data-label="Title"><strong>Infection Control &amp; Preventive Practice</strong></td>
+                <td data-label="Instructor">Dr. P. Nwosu</td>
+                <td data-label="Continuous" class="num">40%</td>
+                <td data-label="Final" class="num">60%</td>
+                <td data-label="Students" class="num">35</td>
+                <td data-label="Action">
+                  <button class="linkbtn" type="button" data-open="#course-modal">Change</button>
+                  <span class="text-muted" aria-hidden="true"> · </span>
+                  <button class="linkbtn" type="button" data-open="#hist-modal">History</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint" style="margin-top:12px">A course can be renamed or handed to another instructor at any time.
+          Its <strong>credit value and weighting are frozen</strong> once the first result has been computed for this
+          batch, and any later change is saved as a new version with a reason.</p>
+      </div>
+
+      <div class="note">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <div><p>Dates are stored in UTC and shown in each viewer’s time zone.</p></div>
+      </div>
+
+      <div class="modal" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="add-title">Create record</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <div class="form-field">
+            <label for="add-name">Name</label>
+            <input class="input" id="add-name" placeholder="e.g. 2027/2028">
+          </div>
+          <div class="form-field">
+            <label for="add-code">Code</label>
+            <input class="input" id="add-code" placeholder="e.g. DDPC-27">
+          </div>
+          <p class="hint">Prototype form — nothing is saved.</p>
+          <div class="btn-row" style="margin-top:14px">
+            <button class="btn" data-close type="button" onclick="DL.toast('Record created (prototype only)')">Create</button>
+            <button class="btn btn--ghost" data-close type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="course-modal" role="dialog" aria-modal="true" aria-labelledby="course-title">
+        <div class="modal__panel modal__panel--wide">
+          <div class="modal__head">
+            <div>
+              <h2 id="course-title">Change DEN-101 · Oral Anatomy &amp; Dental Histology</h2>
+              <p class="card__hint">Version 1 · created 12 Aug 2026 · batch 2026/2027</p>
+            </div>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+
+          <div class="grid grid--2">
+            <div class="form-field">
+              <label for="c-title">Course title</label>
+              <input class="input" id="c-title" value="Oral Anatomy &amp; Dental Histology">
+              <p class="hint">Renaming a course never changes a mark or a document already issued.</p>
+            </div>
+            <div class="form-field">
+              <label for="c-instructor">Instructor</label>
+              <select class="select" id="c-instructor">
+                <option selected>Dr. R. Kulkarni</option>
+                <option>Dr. S. Adeyemi</option>
+                <option>Dr. P. Nwosu</option>
+              </select>
+              <p class="hint">Marks already awarded keep the tutor who awarded them.</p>
+            </div>
+            <div class="form-field">
+              <label for="c-credit">Credit value</label>
+              <input class="input" id="c-credit" value="4.0" disabled>
+              <p class="hint"><svg class="icon" aria-hidden="true" style="width:13px;height:13px;vertical-align:-2px"><use href="#i-lock"></use></svg>
+                Frozen — 35 results and a credit summary have been computed against this value.</p>
+            </div>
+            <div class="form-field">
+              <label for="c-weight">Weighting (continuous / final)</label>
+              <input class="input" id="c-weight" value="40 / 60" disabled>
+              <p class="hint"><svg class="icon" aria-hidden="true" style="width:13px;height:13px;vertical-align:-2px"><use href="#i-lock"></use></svg>
+                Frozen — monthly quiz #1 is published. Change it in the next batch instead.</p>
+            </div>
+          </div>
+
+          <div class="note note--plain">
+            <svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg>
+            <div>
+              <p><strong>Saving creates version 2.</strong> Version 1 stays on the record with its own date and author.
+                Nothing a student has already been shown changes.</p>
+              <p class="mb-0">A value frozen for this batch can still be different next year: copy the courses forward,
+                then edit the new, unused records before the batch starts.</p>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="c-reason">Reason for the change <span class="text-muted">(required)</span></label>
+            <textarea class="textarea" id="c-reason" rows="2" placeholder="e.g. Matched the wording in the approved syllabus"></textarea>
+            <p class="hint">Stored with your name and the date, and shown on the change history.</p>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" type="button" data-close onclick="DL.toast('Saved as version 2 (prototype only)')">Save as version 2</button>
+            <button class="btn btn--ghost" data-close type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="hist-modal" role="dialog" aria-modal="true" aria-labelledby="hist-title">
+        <div class="modal__panel modal__panel--wide">
+          <div class="modal__head">
+            <div>
+              <h2 id="hist-title">Change history — DEN-101</h2>
+              <p class="card__hint">Oral Anatomy &amp; Dental Histology · batch 2026/2027 · 2 versions</p>
+            </div>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+
+          <ul class="list text-sm">
+            <li class="list__item">
+              <svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-history"></use></svg>
+              <div>
+                <p class="list__title">Version 2 — current</p>
+                <p class="list__meta">19 Nov 2026 · S. Kromah (Administrator)<br>
+                  Title: “Histology &amp; Oral Anatomy” → “Oral Anatomy &amp; Dental Histology”<br>
+                  Reason: matched the wording in the approved syllabus.</p>
+              </div>
+              <span class="badge badge--brand">v2</span>
+            </li>
+            <li class="list__item">
+              <svg class="icon" aria-hidden="true" style="color:var(--muted)"><use href="#i-history"></use></svg>
+              <div>
+                <p class="list__title">Version 1 — superseded</p>
+                <p class="list__meta">12 Aug 2026 · S. Kromah (Administrator)<br>
+                  Record created · credit value 4.0 · weighting 40 / 60</p>
+              </div>
+              <span class="badge badge--info">v1</span>
+            </li>
+            <li class="list__item">
+              <svg class="icon" aria-hidden="true" style="color:var(--ok)"><use href="#i-checkCircle"></use></svg>
+              <div>
+                <p class="list__title">Frozen since <time data-utc="2026-10-14T09:00:00Z" data-fmt="datetime">14 Oct 2026</time></p>
+                <p class="list__meta">Credit value and weighting locked when the first Semester 1 result was computed.
+                  Any later change to them is recorded as the next version and does not alter an existing mark.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="btn-row" style="margin-top:14px">
+            <button class="btn btn--ghost" data-close type="button">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="copy-modal" role="dialog" aria-modal="true" aria-labelledby="copy-title">
+        <div class="modal__panel modal__panel--wide">
+          <div class="modal__head">
+            <div>
+              <h2 id="copy-title">Copy courses into a batch</h2>
+              <p class="card__hint">Copies create new, unused records — so every field stays editable</p>
+            </div>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+
+          <div class="grid grid--2">
+            <div class="form-field">
+              <label for="copy-from">Copy the courses from</label>
+              <select class="select" id="copy-from">
+                <option selected>2026/2027 · 4 semesters · 12 courses</option>
+                <option>2025/2026 · archived · 12 courses</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="copy-to">Into</label>
+              <select class="select" id="copy-to">
+                <option selected>2027/2028 · starts 6 Sep 2027</option>
+              </select>
+              <p class="hint">A new batch has no results, submissions or assessments, so nothing is frozen.</p>
+            </div>
+          </div>
+
+          <div class="table__wrap">
+            <table class="table">
+              <thead><tr><th>Code</th><th>Title</th><th class="num">Credits</th><th>Instructor</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">DEN-101</td><td>Oral Anatomy &amp; Dental Histology</td><td class="num">4.0</td><td class="text-muted">Not assigned</td></tr>
+                <tr><td class="mono">DEN-102</td><td>Dental Radiology &amp; Imaging</td><td class="num">4.0</td><td class="text-muted">Not assigned</td></tr>
+                <tr><td class="mono">DEN-103</td><td>Infection Control &amp; Preventive Practice</td><td class="num">3.0</td><td class="text-muted">Not assigned</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">Plus 9 more courses in Semesters 2–4. Titles, credits, hours, objectives and the assessment
+            pattern are copied as they stand today; instructors and enrolments start empty.</p>
+
+          <div class="note note--plain">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+            <div><p class="mb-0">Editing a course changes <strong>this batch only</strong>. The 2026/2027 record is
+              untouched, so no result already computed can move.</p></div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" type="button" data-close onclick="DL.toast('12 courses copied to 2027/2028 (prototype only)')">Copy 12 courses</button>
+            <button class="btn btn--ghost" data-close type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

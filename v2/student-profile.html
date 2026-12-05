@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My profile — DentaLearn Student Hub</title>
+<meta name="description" content="Your identity record and digital student card: photograph, Student ID, roll number, contact details and emergency contact. Read-only.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="student-profile">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <h1 class="page-title">My profile</h1>
+      <p class="text-muted text-sm">Your identity record and your campus card, in one place. Everything here is
+        read-only — the university maintains it, and corrections come from the faculty office.</p>
+
+      <div class="note" style="margin-top:12px">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+        <div><p class="mb-0"><strong>Maintained by the university.</strong> To change your name, photograph, contact
+          number or emergency contact, contact the faculty office. Every change is recorded against your record.</p></div>
+      </div>
+
+      <div class="grid grid--2" style="margin-top:16px">
+        <div class="card">
+          <div class="card__head">
+            <div><h3 class="mb-0">Student identity card</h3><p class="card__hint">Batch 2026/2027</p></div>
+            <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Active</span></span>
+          </div>
+
+          <div class="idcard">
+            <div class="idcard__top">
+              <span class="rail-brand__mark"><svg class="icon" aria-hidden="true"><use href="#i-tooth"></use></svg></span>
+              <div>
+                <p class="idcard__inst">ABC Dental University</p>
+                <p class="idcard__sub">DentaLearn Student Hub</p>
+              </div>
+            </div>
+            <div class="idcard__body">
+              <img class="idcard__photo" src="assets/img/team/amina.jpg" alt="Photograph of Amina Okafor" width="72" height="88">
+              <div style="min-width:0">
+                <p class="idcard__name">Amina Okafor</p>
+                <dl class="idcard__kv">
+                  <dt>Student ID</dt><dd class="mono">DEN/2026/014</dd>
+                  <dt>Roll no.</dt><dd class="mono">DDPC-2026-014</dd>
+                  <dt>Programme</dt><dd>Dip. Dental Hygiene &amp; Preventive Care</dd>
+                  <dt>Academic year</dt><dd>2026/2027</dd>
+                </dl>
+              </div>
+              <img class="idcard__qr" src="assets/img/qr-sample.svg" alt="Sample identity QR code" width="78" height="78">
+            </div>
+            <p class="idcard__foot">If found, return to the faculty office. This card remains the property of the University.</p>
+          </div>
+
+          <div class="btn-row" style="margin-top:14px">
+            <button class="btn" type="button" onclick="window.print()">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Print card
+            </button>
+          </div>
+          <p class="hint">The photograph is added at enrolment. A card can be deactivated for leave, suspension or
+            withdrawal without deleting your academic record — the status always comes from the university's record,
+            never from the card.</p>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card__head"><h3 class="mb-0">From the university</h3></div>
+            <dl class="kv">
+              <dt>Student ID</dt><dd class="mono">DEN/2026/014</dd>
+              <dt>Roll number</dt><dd class="mono">DDPC-2026-014</dd>
+              <dt>Programme</dt><dd>Diploma in Dental Hygiene &amp; Preventive Care</dd>
+              <dt>Batch</dt><dd>2026/2027</dd>
+              <dt>Status</dt><dd><span class="badge badge--ok">Active</span></dd>
+            </dl>
+            <p class="hint">Contact the faculty office if any of these are wrong.</p>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <div class="card__head"><h3 class="mb-0">What the QR is for</h3></div>
+            <ul class="list text-sm">
+              <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-eye"></use></svg><div>Identity check at the lab or examination hall</div></li>
+              <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-checkCircle"></use></svg><div>Attendance check-in at practical sessions</div></li>
+              <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-folder"></use></svg><div>Collecting materials from the faculty office</div></li>
+            </ul>
+            <p class="hint" style="margin-top:10px">Scanning at a door reader is a later phase. In Phase 1 the code is
+              printed and read by staff.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3 class="mb-0">Contact &amp; emergency</h3></div>
+        <dl class="kv">
+          <dt>Mobile number</dt><dd>+231 77 000 0000</dd>
+          <dt>Email</dt><dd>amina.okafor@student.example.edu</dd>
+          <dt>Emergency contact</dt><dd>Mary Okafor (mother) · +231 77 111 2222</dd>
+          <dt>Country</dt><dd>Liberia</dd>
+        </dl>
+        <p class="hint">Used for sign-in codes, result notices and emergencies. Ask the faculty office to correct any
+          of it.</p>
+      </div>
+
+      <div class="note">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+        <div><p class="mb-0">Personal details are visible only to you, your faculty and the university administration.
+          They are never shown on a public page.</p></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

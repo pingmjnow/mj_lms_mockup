@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical details — DentaLearn prototype</title>
+<meta name="description" content="The stack, the hosting, the suggested capacity and the indicative running cost of the DentaLearn platform.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="technical" data-chrome="public">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-header-slot"></div>
+
+<main id="main" class="site-main" tabindex="-1">
+  <div style="padding-top:26px">
+    <h1>Technical details</h1>
+    <p class="text-muted" style="max-width:72ch">What the platform is built with, where it runs, how much room it needs
+      and what it costs to keep running — written for the university rather than for a developer.
+      The figures below are indicative estimates to help you plan.</p>
+
+    <div class="note">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+      <div>
+        <p><strong>This page is a design note rather than a quotation.</strong> Amounts are monthly, in US dollars at
+          list prices, excluding tax, and checked in November&nbsp;2026. The links at the foot of the page open the
+          vendors' own price pages; they are hyperlinks only, so nothing loads unless you choose to click.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>The stack at a glance</h2>
+      <p class="card__hint">Chosen so one senior developer can build and maintain the platform within the four-month
+        plan, for phones on 3G in West Africa.</p>
+      <div class="table__wrap">
+        <table class="table table--stack">
+          <thead><tr><th>Layer</th><th>What runs</th><th>Why it matters to you</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-label="Layer"><strong>Interface</strong></td>
+              <td data-label="What runs">React 18 + TypeScript, Material UI v6, built with Vite</td>
+              <td data-label="Why it matters">Each portal loads only when someone opens it, so a phone on 3G downloads
+                the student screens and nothing else.</td>
+            </tr>
+            <tr>
+              <td data-label="Layer"><strong>API</strong></td>
+              <td data-label="What runs">Python 3.12 · Django 5.2 · Django Ninja</td>
+              <td data-label="Why it matters">One documented REST API (<span class="mono">/api/v1/</span>) with role
+                checks on every route, and a Django Admin back office for support.</td>
+            </tr>
+            <tr>
+              <td data-label="Layer"><strong>Database</strong></td>
+              <td data-label="What runs">PostgreSQL 16</td>
+              <td data-label="Why it matters">Attendance, attempts, grades and the audit log are relational, so a
+                batch report is a query rather than a spreadsheet reconstruction.</td>
+            </tr>
+            <tr>
+              <td data-label="Layer"><strong>Background jobs</strong></td>
+              <td data-label="What runs">Django Q2 on the PostgreSQL queue, plus Django's database cache</td>
+              <td data-label="Why it matters">Email, image compression and webhook handling run in the background
+                without a second server product — no Redis and no Celery to operate.</td>
+            </tr>
+            <tr>
+              <td data-label="Layer"><strong>File storage</strong></td>
+              <td data-label="What runs">AWS S3, private bucket</td>
+              <td data-label="Why it matters">Materials, radiographs and generated files are handed out as short-lived
+                signed links, so a copied URL soon expires.</td>
+            </tr>
+            <tr>
+              <td data-label="Layer"><strong>Email</strong></td>
+              <td data-label="What runs">Amazon SES through <span class="mono">django-anymail</span>, with
+                DKIM/SPF/DMARC configured at go-live</td>
+              <td data-label="Why it matters">Account activation, password reset and notices come from the
+                university's own domain rather than a generic sender.</td>
+            </tr>
+            <tr>
+              <td data-label="Layer"><strong>Live classes</strong></td>
+              <td data-label="What runs">Zoom REST API (server-to-server) + webhooks</td>
+              <td data-label="Why it matters">The native Zoom app opens in HD, and each student's join and leave
+                minutes come back to the platform for attendance.</td>
+            </tr>
+            <tr>
+              <td data-label="Layer"><strong>Time</strong></td>
+              <td data-label="What runs">UTC in the database, converted in the browser</td>
+              <td data-label="Why it matters">A class at 10:00 stays 10:00 in every timezone; each person's own
+                timezone is stored on their profile.</td>
+            </tr>
+            <tr>
+              <td data-label="Layer"><strong>Hosting &amp; CI</strong></td>
+              <td data-label="What runs">Gunicorn behind Nginx on one Linux server; GitHub Actions builds and tests
+                every change</td>
+              <td data-label="Why it matters">A conventional Django deployment on a single server — simple to operate,
+                straightforward to hand over, and with no container tooling to maintain.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head">
+        <div>
+          <h2 class="mb-0">Hosting &amp; infrastructure</h2>
+          <p class="card__hint">Sized for a batch of 35–50 students, with comfortable headroom for a 150-user exam
+            window.</p>
+        </div>
+      </div>
+      <div class="table__wrap">
+        <table class="table table--stack">
+          <thead><tr><th>Item</th><th>Recommendation</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-label="Item"><strong>Cloud region</strong></td>
+              <td data-label="Recommendation"><span><span class="mono">af-south-1</span> Cape Town, South Africa</span></td>
+              <td data-label="Notes">AWS's only African region. Measure latency from Monrovia before committing — a
+                European region can be as fast or faster, and has a wider service catalogue (open question&nbsp;#9).</td>
+            </tr>
+            <tr>
+              <td data-label="Item"><strong>Application server</strong></td>
+              <td data-label="Recommendation"><span>AWS EC2 <span class="mono">m7g.xlarge</span> — 4 vCPU,
+                16&nbsp;GB RAM, 100&nbsp;GB gp3<br>
+                <span class="mono">m7g.2xlarge</span> — 8 vCPU, 32&nbsp;GB if load grows</span></td>
+              <td data-label="Notes">Runs the Django application and the background worker under Gunicorn behind Nginx.
+                The 100&nbsp;GB volume comfortably holds the operating system, logs and a local staging area for uploads
+                before they move to S3.</td>
+            </tr>
+            <tr>
+              <td data-label="Item"><strong>Database</strong></td>
+              <td data-label="Recommendation"><span>AWS RDS for PostgreSQL 16, <span class="mono">db.t4g.micro</span>,
+                20&nbsp;GB gp3</span></td>
+              <td data-label="Notes">Automated daily backup with seven-day retention. A single availability zone is
+                sufficient at this size; Multi-AZ roughly doubles the database line.</td>
+            </tr>
+            <tr>
+              <td data-label="Item"><strong>Object storage</strong></td>
+              <td data-label="Recommendation"><span>AWS S3 Standard, private, <strong>25&nbsp;GB to start</strong></span></td>
+              <td data-label="Notes">Slides, PDFs and radiographs occupy roughly 1&nbsp;GB per course, and a generated
+                PDF is under 1&nbsp;MB. We would review the tier at 100&nbsp;GB.</td>
+            </tr>
+            <tr>
+              <td data-label="Item"><strong>Frontend hosting</strong></td>
+              <td data-label="Recommendation">Cloudflare Pages, free tier</td>
+              <td data-label="Notes">The React build is static, so it sits on a global CDN at no cost and copes well
+                with a slow link.</td>
+            </tr>
+            <tr>
+              <td data-label="Item"><strong>Domain &amp; DNS</strong></td>
+              <td data-label="Recommendation">GoDaddy for registration; DNS managed at GoDaddy or Cloudflare</td>
+              <td data-label="Notes">A <span class="mono">.org</span> is the practical choice, as a
+                <span class="mono">.edu</span> is normally reserved for accredited institutions. Registered in the
+                university's name, with delegate access shared for configuration.</td>
+            </tr>
+            <tr>
+              <td data-label="Item"><strong>HTTPS certificate</strong></td>
+              <td data-label="Recommendation">AWS Certificate Manager, or Let's Encrypt</td>
+              <td data-label="Notes">Free and renewed automatically — nothing to purchase and nothing to renew by
+                hand.</td>
+            </tr>
+            <tr>
+              <td data-label="Item"><strong>Mailing service</strong></td>
+              <td data-label="Recommendation">Amazon SES, if the email integration is confirmed</td>
+              <td data-label="Notes">The account starts in a sandbox and needs production access, so we would allow a
+                day or two before go-live and set up the domain's sending records at the same time.</td>
+            </tr>
+            <tr>
+              <td data-label="Item"><strong>SMS service</strong></td>
+              <td data-label="Recommendation">Not in Phase&nbsp;1. If added later: Termii, Africa's Talking or AWS SNS</td>
+              <td data-label="Notes">Useful only for exam reminders and result alerts by text. Billed per message, with
+                a sender ID to register.</td>
+            </tr>
+            <tr>
+              <td data-label="Item"><strong>Payments</strong></td>
+              <td data-label="Recommendation">Not in Phase&nbsp;1. If added later: Paystack or Flutterwave</td>
+              <td data-label="Notes">Needed only if admissions or tuition are collected online; the platform would never
+                store a card number itself.</td>
+            </tr>
+            <tr>
+              <td data-label="Item"><strong>Backups</strong></td>
+              <td data-label="Recommendation">Daily database snapshot, 7–30 days, plus a monthly copy</td>
+              <td data-label="Notes">A restore is rehearsed before go-live. Academic records are never hard-deleted, so
+                an unfortunate day is recoverable rather than final.</td>
+            </tr>
+            <tr>
+              <td data-label="Item"><strong>Monitoring</strong></td>
+              <td data-label="Recommendation">Uptime check and error alerts to a named inbox</td>
+              <td data-label="Notes">Sufficient for a single server: the university hears about a fault before a student
+                does.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid grid--2">
+      <div class="card">
+        <h2>Suggested capacity</h2>
+        <dl class="kv text-sm">
+          <dt>Students per batch</dt><dd>35–50</dd>
+          <dt>Concurrent exam users</dt><dd>150, load-tested before go-live</dd>
+          <dt>Application server</dt><dd>4 vCPU · 16 GB · 100 GB disk, with 8 vCPU · 32 GB of headroom</dd>
+          <dt>Database at go-live</dt><dd>Under 1 GB for two intakes</dd>
+          <dt>Object storage at go-live</dt><dd>5–10 GB; 25 GB provisioned</dd>
+          <dt>Email volume</dt><dd>1,000–3,000 messages a month</dd>
+          <dt>Heaviest payload</dt><dd>A lesson PDF or a radiograph under 300 KB</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2>What the university would own</h2>
+        <ul class="text-sm">
+          <li>The cloud account and its billing — the university pays the vendor directly, not the developer</li>
+          <li>The domain name, with DNS access shared for configuration</li>
+          <li>One or two Zoom Pro host licences in the teaching staff's names</li>
+          <li>Written confirmation of the hosting region before go-live, and whether the university's data-residency
+            requirement</li>
+          <li>A named inbox for alerts, invoices and the registrar contact shown on the public pages</li>
+          <li>If the email integration is taken up, a sender address on the university's domain</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Indicative monthly running cost</h2>
+      <p class="card__hint">Paid directly by ABC Dental University or the LLP. Amounts are in US dollars at list prices,
+        excluding tax and the development fee; the invoice follows actual usage.</p>
+      <div class="table__wrap">
+        <table class="table table--stack">
+          <thead>
+            <tr><th>Service</th><th>Typical size</th><th class="num">Per month (USD)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Service">Application server</td>
+              <td data-label="Typical size"><span><span class="mono">m7g.xlarge</span> →
+                <span class="mono">m7g.2xlarge</span>, including the 100 GB volume</span></td>
+              <td data-label="Per month (USD)" class="num">$125 – $245</td>
+            </tr>
+            <tr>
+              <td data-label="Service">Managed PostgreSQL 16</td>
+              <td data-label="Typical size"><span><span class="mono">db.t4g.micro</span>, 20–50 GB, daily
+                backups</span></td>
+              <td data-label="Per month (USD)" class="num">$15 – $35</td>
+            </tr>
+            <tr>
+              <td data-label="Service">Object storage (S3)</td>
+              <td data-label="Typical size">25–100 GB plus downloads</td>
+              <td data-label="Per month (USD)" class="num">$2 – $8</td>
+            </tr>
+            <tr>
+              <td data-label="Service">Frontend hosting</td>
+              <td data-label="Typical size">Cloudflare Pages, free tier</td>
+              <td data-label="Per month (USD)" class="num">$0</td>
+            </tr>
+            <tr>
+              <td data-label="Service">Transactional email</td>
+              <td data-label="Typical size">Amazon SES, 1,000–3,000 messages, if taken up</td>
+              <td data-label="Per month (USD)" class="num">$0 – $2</td>
+            </tr>
+            <tr>
+              <td data-label="Service">Domain name</td>
+              <td data-label="Typical size"><span><span class="mono">.org</span> at GoDaddy, billed yearly</span></td>
+              <td data-label="Per month (USD)" class="num">$1 – $2</td>
+            </tr>
+            <tr>
+              <td data-label="Service">HTTPS certificate</td>
+              <td data-label="Typical size">Certificate Manager / Let's Encrypt</td>
+              <td data-label="Per month (USD)" class="num">$0</td>
+            </tr>
+            <tr>
+              <td data-label="Service">Zoom Pro</td>
+              <td data-label="Typical size">1–2 host licences, owned by the university</td>
+              <td data-label="Per month (USD)" class="num">$16 – $32</td>
+            </tr>
+            <tr>
+              <td data-label="Service"><strong>Total</strong></td>
+              <td data-label="Typical size">Excluding SMS, payments and the development fee</td>
+              <td data-label="Per month (USD)" class="num"><strong>$160 – $325</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">An earlier planning figure of roughly $58–78 a month assumed a much smaller server. The
+        4–8 vCPU, 16&nbsp;GB sizing above is what we would recommend for the exam window, and it is the main reason this
+        range is higher.</p>
+    </div>
+
+    <div class="card">
+      <h2>Where to check current prices</h2>
+      <p class="text-sm text-muted">These open the vendor's own page in a new tab. They are hyperlinks only — the
+        prototype itself makes no network request, so it still works in a room with no connection.</p>
+      <ul class="text-sm">
+        <li><a href="https://aws.amazon.com/ec2/pricing/on-demand/" target="_blank" rel="noopener noreferrer">AWS EC2 on-demand pricing</a> — application server</li>
+        <li><a href="https://aws.amazon.com/rds/postgresql/pricing/" target="_blank" rel="noopener noreferrer">AWS RDS for PostgreSQL pricing</a> — managed database</li>
+        <li><a href="https://aws.amazon.com/s3/pricing/" target="_blank" rel="noopener noreferrer">AWS S3 pricing</a> — materials and radiographs</li>
+        <li><a href="https://aws.amazon.com/ses/pricing/" target="_blank" rel="noopener noreferrer">Amazon SES pricing</a> — transactional email</li>
+        <li><a href="https://aws.amazon.com/certificate-manager/pricing/" target="_blank" rel="noopener noreferrer">AWS Certificate Manager pricing</a> — HTTPS</li>
+        <li><a href="https://calculator.aws/" target="_blank" rel="noopener noreferrer">AWS Pricing Calculator</a> — model the monthly bill for the chosen region</li>
+        <li><a href="https://aws.amazon.com/about-aws/global-infrastructure/regions_az/" target="_blank" rel="noopener noreferrer">AWS global infrastructure</a> — confirm a region is available</li>
+        <li><a href="https://www.godaddy.com/domains" target="_blank" rel="noopener noreferrer">GoDaddy domains</a> and <a href="https://www.cloudflare.com/products/registrar/" target="_blank" rel="noopener noreferrer">Cloudflare Registrar</a> — domain registration</li>
+        <li><a href="https://aws.amazon.com/cloudfront/pricing/" target="_blank" rel="noopener noreferrer">Amazon CloudFront pricing</a> — static assets and class recordings</li>
+        <li><a href="https://aws.amazon.com/waf/pricing/" target="_blank" rel="noopener noreferrer">AWS WAF pricing</a> — edge protection for a public application</li>
+        <li><a href="https://zoom.us/pricing" target="_blank" rel="noopener noreferrer">Zoom pricing</a> — host licences</li>
+        <li><a href="https://africastalking.com/" target="_blank" rel="noopener noreferrer">Africa's Talking</a> and <a href="https://termii.com/" target="_blank" rel="noopener noreferrer">Termii</a> — SMS, only if a later phase adds it</li>
+        <li><a href="https://paystack.com/pricing" target="_blank" rel="noopener noreferrer">Paystack</a> and <a href="https://flutterwave.com/" target="_blank" rel="noopener noreferrer">Flutterwave</a> — payments, only if a later phase adds them</li>
+      </ul>
+    </div>
+
+    <div class="note" style="margin-top:16px">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+      <div>
+        <p class="mb-0">The screens we have designed for a later phase — including certificate generation and the public
+          verifier — are gathered on <a href="out-of-scope.html">Future scope &amp; out of scope</a>. What behaves as a
+          simulation inside this prototype is explained on <a href="help.html">What's simulated</a>.</p>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top:18px">
+      <a class="btn btn--ghost btn--sm" href="screens.html">Reviewer map</a>
+      <a class="btn btn--ghost btn--sm" href="out-of-scope.html">Future scope</a>
+      <a class="btn btn--ghost btn--sm" href="privacy.html">Privacy &amp; data hosting</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <a class="rail-brand" href="index.html" style="padding:0 0 12px">
+        <span class="rail-brand__mark"><svg class="icon" aria-hidden="true"><use href="#i-tooth"></use></svg></span>
+        <span class="rail-brand__text">
+          <span class="rail-brand__name">ABC Dental University</span>
+          <span class="rail-brand__sub">Delivered by DentaLearn</span>
+        </span>
+      </a>
+      <p class="text-muted" style="font-size:.82rem;max-width:34ch">Diploma in Dental Hygiene &amp; Preventive Care,
+        Republic of Liberia.</p>
+    </div>
+    <div>
+      <h3>Programme</h3>
+      <ul>
+        <li><a href="index.html#curriculum">Curriculum</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="screens.html">Reviewer map</a></li>
+        <li><a href="help.html">Prototype help</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact &amp; legal</h3>
+      <ul>
+        <li><a href="mailto:admissions@example.edu">admissions@example.edu</a></li>
+        <li><a href="privacy.html">Privacy &amp; data hosting</a></li>
+        <li>Mon–Fri, 09:00–17:00 GMT</li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__base">ABC Dental University · Delivered on DentaLearn · Prototype with sample data — not a live service</div>
+</footer>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

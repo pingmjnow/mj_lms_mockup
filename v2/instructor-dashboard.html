@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — DentaLearn Faculty</title>
+<meta name="description" content="Faculty dashboard: today's sessions, grading queue and attendance alerts.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="instructor-dashboard">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between" style="margin-bottom:16px">
+        <div>
+          <h1 class="page-title mb-0">Good morning, Dr. Kulkarni</h1>
+          <p class="text-muted text-sm mb-0">Batch 2026/2027 · Semester 1 (Part 1)</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="instructor-attendance.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg> Today’s sessions
+        </a>
+      </div>
+
+      <div class="grid grid--3 section">
+        <div class="stat">
+          <p class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg> Sessions today</p>
+          <p class="stat__value">2</p>
+          <p class="stat__sub">Next at <time data-utc-offset="12" data-fmt="time">10:00 AM</time></p>
+        </div>
+        <div class="stat">
+          <p class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg> Awaiting grading</p>
+          <p class="stat__value">12</p>
+          <p class="stat__sub">DEN-102 quiz #2 · 35 submissions</p>
+        </div>
+        <div class="stat">
+          <p class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg> Attendance alerts</p>
+          <p class="stat__value">4</p>
+          <p class="stat__sub">Students below 75% in DEN-103</p>
+        </div>
+      </div>
+
+      <div class="grid grid--main-side section">
+        <div class="card">
+          <div class="card__head">
+            <div><h3 class="mb-0">Today</h3><p class="card__hint"><time data-utc-offset="0" data-fmt="date">today</time></p></div>
+            <a class="text-sm" href="instructor-attendance.html">Open attendance</a>
+          </div>
+          <ul class="list">
+            <li class="list__item">
+              <span class="role-card__icon" style="width:38px;height:38px"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg></span>
+              <div style="flex:1;min-width:0">
+                <p class="list__title mb-0">DEN-101 · Periodontal scaling demonstration</p>
+                <p class="list__meta"><time data-utc-offset="12" data-fmt="time">10:00 AM</time> · 60 min · Zoom · 35 enrolled</p>
+                <button class="btn" type="button" style="margin-top:10px" data-open="#start-modal">
+                  <svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg> Start Zoom
+                </button>
+              </div>
+              <span class="badge badge--ok">Starts soon</span>
+            </li>
+            <li class="list__item">
+              <span class="role-card__icon" style="width:38px;height:38px"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg></span>
+              <div style="flex:1;min-width:0">
+                <p class="list__title mb-0">DEN-103 · Infection control practical</p>
+                <p class="list__meta"><time data-utc-offset="240" data-fmt="time">2:30 PM</time> · 120 min · Lagos teaching lab</p>
+              </div>
+              <span class="badge badge--warn">Mark manually</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card__head"><h3 class="mb-0">Quick actions</h3></div>
+          <div class="stack-sm">
+            <a class="btn btn--ghost btn--block" href="instructor-materials.html">
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> Upload course material
+            </a>
+            <a class="btn btn--ghost btn--block" href="instructor-exam-builder.html">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Build an assessment
+            </a>
+            <a class="btn btn--ghost btn--block" href="instructor-gradebook.html">
+              <svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> Open gradebook
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div><h3 class="mb-0">Attendance risk — DEN-103</h3>
+            <p class="card__hint">Students under the 75% threshold cannot sit the Part 1 final
+              <button class="help" data-help="attendance-75" aria-label="More information about the attendance rule">?</button></p></div>
+        </div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead><tr><th>Student</th><th>Student ID</th><th class="num">Attendance</th><th>Trend</th><th><span class="sr-only">Action</span></th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Student"><strong>Fatima Bello</strong></td>
+                <td data-label="Student ID" class="mono">DEN/2026/021</td>
+                <td data-label="Attendance" class="num">18 / 25 sessions</td>
+                <td data-label="Trend"><span class="badge badge--bad"><svg class="icon" aria-hidden="true"><use href="#i-xCircle"></use></svg><span>72%</span></span></td>
+                <td data-label="Action"><a class="btn btn--ghost btn--sm" href="instructor-attendance.html">Review</a></td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong>Samuel Adeyemi</strong></td>
+                <td data-label="Student ID" class="mono">DEN/2026/003</td>
+                <td data-label="Attendance" class="num">15 / 25 sessions</td>
+                <td data-label="Trend"><span class="badge badge--bad"><svg class="icon" aria-hidden="true"><use href="#i-xCircle"></use></svg><span>60%</span></span></td>
+                <td data-label="Action"><a class="btn btn--ghost btn--sm" href="instructor-attendance.html">Review</a></td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong>Ngozi Eze</strong></td>
+                <td data-label="Student ID" class="mono">DEN/2026/017</td>
+                <td data-label="Attendance" class="num">18 / 25 sessions</td>
+                <td data-label="Trend"><span class="badge badge--warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span>72%</span></span></td>
+                <td data-label="Action"><a class="btn btn--ghost btn--sm" href="instructor-attendance.html">Review</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal" id="start-modal" role="dialog" aria-modal="true" aria-labelledby="start-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="start-title">Starting the Zoom meeting</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <p class="text-sm">This opens your personal <strong>host</strong> link in the Zoom app, with recording and
+            participant controls. This prototype cannot launch Zoom.</p>
+          <dl class="kv text-sm">
+            <dt>Session</dt><dd>DEN-101 · Periodontal scaling demonstration</dd>
+            <dt>Starts</dt><dd><time data-utc-offset="12" data-fmt="datetime">10:00 AM</time> · 60 min</dd>
+            <dt>Meeting ID</dt><dd class="mono">842 9104 2219</dd>
+            <dt>Passcode</dt><dd class="mono">4821</dd>
+            <dt>Enrolled</dt><dd>35 students</dd>
+          </dl>
+          <div class="note note--ok" style="margin-top:12px">
+            <svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg>
+            <div><p>Open the room a few minutes early to check your audio. Students’ attendance clocks start
+              when they connect, and the same meeting minutes are what the attendance screen syncs.</p></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="student-classroom.html?from=faculty" data-close>
+              <svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg> Start the meeting
+            </a>
+            <button class="btn btn--ghost" data-close type="button">Copy host details</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

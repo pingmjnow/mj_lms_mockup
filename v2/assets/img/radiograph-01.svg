@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-label="Synthetic periapical radiograph: lower molars with a radiolucent lesion at the apex of tooth 36">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="78%">
+      <stop offset="0" stop-color="#33404a"/>
+      <stop offset=".65" stop-color="#121a20"/>
+      <stop offset="1" stop-color="#05080a"/>
+    </radialGradient>
+    <linearGradient id="enamel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f6f7"/>
+      <stop offset=".5" stop-color="#cdd5d9"/>
+      <stop offset="1" stop-color="#8d979d"/>
+    </linearGradient>
+    <linearGradient id="dentin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2e7e9"/>
+      <stop offset="1" stop-color="#939da3"/>
+    </linearGradient>
+    <radialGradient id="lesion" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#000" stop-opacity=".92"/>
+      <stop offset=".55" stop-color="#000" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="11"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".14"/></feComponentTransfer>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+
+  <rect width="520" height="360" fill="url(#bg)"/>
+
+  <!-- alveolar bone haze -->
+  <ellipse cx="260" cy="215" rx="250" ry="120" fill="#7d878d" opacity=".12" filter="url(#soft)"/>
+
+  <!-- tooth 34 (premolar) -->
+  <g transform="translate(140,70)">
+    <rect x="-27" y="0" width="54" height="58" rx="15" fill="url(#enamel)"/>
+    <path d="M-20 52 C-20 108 -30 156 -25 196 C-22 218 -6 219 -5 196 C-4 152 -4 100 -4 52 Z" fill="url(#dentin)"/>
+    <rect x="-6" y="16" width="26" height="20" rx="5" fill="#ffffff" opacity=".85"/>
+  </g>
+
+  <!-- tooth 35 (premolar) -->
+  <g transform="translate(258,66)">
+    <rect x="-28" y="0" width="56" height="60" rx="16" fill="url(#enamel)"/>
+    <path d="M-21 54 C-21 112 -32 162 -27 204 C-24 227 -7 228 -6 204 C-5 158 -5 102 -5 54 Z" fill="url(#dentin)"/>
+    <path d="M5 54 C5 108 2 158 4 198 C6 218 20 219 21 198 C23 158 14 110 14 54 Z" fill="url(#dentin)" opacity=".92"/>
+  </g>
+
+  <!-- tooth 36 (molar) with apical lesion -->
+  <g transform="translate(372,74)">
+    <rect x="-34" y="0" width="68" height="64" rx="17" fill="url(#enamel)"/>
+    <path d="M-26 58 C-26 116 -38 168 -32 212 C-29 236 -11 237 -10 212 C-9 166 -9 108 -9 58 Z" fill="url(#dentin)"/>
+    <path d="M2 58 C2 112 -1 164 1 206 C3 227 18 228 19 206 C21 164 12 112 12 58 Z" fill="url(#dentin)" opacity=".92"/>
+    <ellipse cx="-8" cy="226" rx="42" ry="34" fill="url(#lesion)"/>
+  </g>
+
+  <!-- bone trabeculation -->
+  <g opacity=".10" stroke="#cfd8dc" stroke-width="1.2" fill="none">
+    <path d="M40 300c40 12 80 -8 120 6s80 16 120 2 80 -18 120 -4"/>
+    <path d="M30 268c46 10 90 -10 130 4s86 14 126 0 78 -16 118 -6"/>
+    <path d="M60 330c50 8 92 -10 132 2s84 12 124 -2 70 -12 110 -4"/>
+  </g>
+
+  <rect width="520" height="360" fill="#000" filter="url(#grain)" opacity=".55"/>
+  <rect width="520" height="360" fill="none" stroke="#000" stroke-width="18" opacity=".35"/>
+</svg>

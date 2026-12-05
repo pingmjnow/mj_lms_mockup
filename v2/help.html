@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What’s simulated &amp; glossary — DentaLearn prototype</title>
+<meta name="description" content="Which behaviours are simulated in the prototype, and what the acronyms mean.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="help" data-chrome="public">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-header-slot"></div>
+
+<main id="main" class="site-main" tabindex="-1">
+  <div style="padding-top:26px">
+    <h1>What’s simulated — and what isn’t</h1>
+    <p class="text-muted" style="max-width:72ch">A clickable prototype for agreeing the workflow before the software is
+      built. Nothing is stored or sent, and no credential is real.</p>
+
+    <div class="grid grid--2" style="margin-top:6px">
+      <div class="card" style="border-top:4px solid var(--warn)">
+        <h2>Simulated in this prototype</h2>
+        <ul class="list text-sm">
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-alert"></use></svg>
+            <div><p class="list__title">Answer auto-save</p><p class="list__meta">Shows “saving…” for 900 ms then “saved”. No request is made.</p></div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-alert"></use></svg>
+            <div><p class="list__title">The 21 exam questions</p><p class="list__meta">Real dental content across five question types — single choice, select-all, ordering, image identification and a 12-second clip. Nothing is scored; these are sample questions, not a live assessment.</p></div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-alert"></use></svg>
+            <div><p class="list__title">Adding a question on the exam builder</p><p class="list__meta">The dialog adds a real question of any of the five supported types and updates the question and mark counts — but nothing is saved. Reload the page and the quiz is back to its 21 sample questions.</p></div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-alert"></use></svg>
+            <div><p class="list__title">Exam countdown</p><p class="list__meta">Ticks locally from 45:00. The real timer is server-authoritative and cannot be extended from the browser.</p></div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-alert"></use></svg>
+            <div><p class="list__title">Zoom launch and the live classroom</p><p class="list__meta">Joining opens a dialog and then a <strong>mock</strong> call screen with fake tiles. In production the server returns a personal join link that opens the real Zoom app — no meeting runs inside our page.</p></div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-alert"></use></svg>
+            <div><p class="list__title">Attendance sync</p><p class="list__meta">The button waits 900 ms and reports a result. Real figures come from Zoom webhooks and are stored per student.</p></div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-alert"></use></svg>
+            <div><p class="list__title">CSV import, sign-off, downloads</p><p class="list__meta">Each confirms with a message and changes the badge on screen. No file is produced and nothing is saved.</p></div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-alert"></use></svg>
+            <div><p class="list__title">Light / dark theme</p><p class="list__meta">Both themes ship in Phase 1. The sun and moon button in the pill is simply how you compare them here.</p></div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--warn)"><use href="#i-alert"></use></svg>
+            <div><p class="list__title">The QR code and radiographs</p><p class="list__meta">Sample graphics. The radiographs are synthetic drawings — no patient image is used anywhere.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--ok)">
+        <h2>Real in the delivered system</h2>
+        <ul class="list text-sm">
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--ok)"><use href="#i-checkCircle"></use></svg>
+            <div><p class="list__title">Server-authoritative exam timing</p><p class="list__meta">Expiry is computed and enforced on the server; a late save is rejected after a 30-second grace window.</p></div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--ok)"><use href="#i-checkCircle"></use></svg>
+            <div><p class="list__title">Every answer persisted</p><p class="list__meta">Answers are written to the database as they are selected, with a device-side queue for dropped connections.</p></div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--ok)"><use href="#i-checkCircle"></use></svg>
+            <div><p class="list__title">Role enforcement</p><p class="list__meta">Each API route checks the caller’s role. A student cannot reach an administrative endpoint by typing the URL.</p></div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--ok)"><use href="#i-checkCircle"></use></svg>
+            <div><p class="list__title">Attendance with an audit trail</p><p class="list__meta">Zoom minutes are recorded automatically; overrides store who, when and why, permanently.</p></div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--ok)"><use href="#i-checkCircle"></use></svg>
+            <div><p class="list__title">Coordinator sign-off before publication</p><p class="list__meta">Results are invisible to students until the Academic Coordinator signs them off.</p></div></li>
+          <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--ok)"><use href="#i-checkCircle"></use></svg>
+            <div><p class="list__title">A change never overwrites history</p><p class="list__meta">A mark, a result, a published paper and a course already used by a batch are never edited in place. The new value is stored as the next version, alongside who made the change, when it was made, what changed and why.</p></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note note--dev">
+      <svg class="icon" aria-hidden="true"><use href="#i-hammer"></use></svg>
+      <div>
+        <p><strong>Certificate generation and public verification are not part of Phase&nbsp;1.</strong> The diploma
+          PDF, its QR code and the verifier are concept screens, quoted separately. Results, the gradebook and coordinator
+          sign-off are unaffected.</p>
+        <p class="mb-0"><a href="out-of-scope.html">See Future scope &amp; out of scope</a></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Glossary</h2>
+      <dl class="kv text-sm">
+        <dt>GMT</dt><dd>Greenwich Mean Time, UTC+0 — Liberia’s timezone, with no daylight saving</dd>
+        <dt>IST</dt><dd>India Standard Time, UTC+5:30 — the faculty’s timezone</dd>
+        <dt>UTC</dt><dd>Coordinated Universal Time — how every timestamp is stored in the database</dd>
+        <dt>MCQ</dt><dd>Multiple-choice question; some carry a dental radiograph or diagram</dd>
+        <dt>Student ID</dt><dd>The identifier issued by the university and printed on the student card, e.g. <span class="mono">DEN/2026/014</span>. Used to sign in and on attendance sheets and gradebooks.</dd>
+        <dt>Roll number</dt><dd>A second identifier used for class lists and examinations, e.g. <span class="mono">DDPC-2026-014</span>. It can change without changing the Student ID.</dd>
+        <dt>Activation</dt><dd>First sign-in: the student opens an emailed link, or uses a one-time code from the faculty office, and sets their own password.</dd>
+        <dt>Logbook / competency</dt><dd>A clinical procedure record that a supervisor verifies. Only the supervisor can mark a competency achieved.</dd>
+        <dt>Credit</dt><dd>The value attached to a course. Credits earned, in progress and pending roll up from approved results.</dd>
+        <dt>Part 1 / Part 2</dt><dd>Year 1 and Year 2 of the diploma, each with its own final examinations</dd>
+        <dt>Phase 1 / Phase 2</dt><dd>The current build, and the work deliberately outside it — listed on <a href="out-of-scope.html">Future scope &amp; out of scope</a></dd>
+        <dt>Version</dt><dd>A new copy of a record, saved when something that already mattered is changed. The earlier version stays on file with its own date and author, so the record can still be explained months later.</dd>
+        <dt>Frozen</dt><dd>A record that can no longer be edited because something depends on it — a mark has been awarded, a submission has arrived, a paper has been sat. A frozen value is changed by saving a new version, never by overwriting it.</dd>
+        <dt>Snapshot</dt><dd>The values copied onto a result when it is calculated, so a grade can always be explained using the rules that were in force at that moment — not the rules in force today.</dd>
+
+        <dt>Presigned URL</dt><dd>A short-lived link that grants temporary access to one private file</dd>
+        <dt>WebP</dt><dd>A compressed image format used so radiographs stay under 300 KB on a weak connection</dd>
+        <dt>RBAC</dt><dd>Role-based access control — permissions attached to a role, not to a screen</dd>
+        <dt>Proctoring event</dt><dd>A recorded signal (tab switch, fullscreen exit) that an invigilator can review</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h2>Sending feedback</h2>
+      <p class="text-sm">Quote the screen ID from the dark pill and say what you expected instead — for example
+        <em>“S14: I want a note on the whole session, not one student.”</em></p>
+      <p class="text-sm mb-0">Anything listed above as simulated is expected to be inert. Anything on
+        <a href="out-of-scope.html">Future scope</a> is a concept screen outside Phase&nbsp;1. Anything else that
+        behaves oddly is a genuine defect — please report it.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <a class="rail-brand" href="index.html" style="padding:0 0 12px">
+        <span class="rail-brand__mark"><svg class="icon" aria-hidden="true"><use href="#i-tooth"></use></svg></span>
+        <span class="rail-brand__text">
+          <span class="rail-brand__name">ABC Dental University</span>
+          <span class="rail-brand__sub">Delivered by DentaLearn</span>
+        </span>
+      </a>
+      <p class="text-muted" style="font-size:.82rem;max-width:34ch">Diploma in Dental Hygiene &amp; Preventive Care,
+        Republic of Liberia.</p>
+    </div>
+    <div>
+      <h3>Programme</h3>
+      <ul>
+        <li><a href="index.html#curriculum">Curriculum</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="screens.html">Reviewer map</a></li>
+        <li><a href="help.html">Prototype help</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact &amp; legal</h3>
+      <ul>
+        <li><a href="mailto:admissions@example.edu">admissions@example.edu</a></li>
+        <li><a href="privacy.html">Privacy &amp; data hosting</a></li>
+        <li>Mon–Fri, 09:00–17:00 GMT</li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__base">ABC Dental University · Delivered on DentaLearn · Prototype with sample data — not a live service</div>
+</footer>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

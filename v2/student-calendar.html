@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule — DentaLearn Student Hub</title>
+<meta name="description" content="One schedule for the week, the month and the next 14 days: live classes, labs, assessments and holidays.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="student-calendar">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between" style="margin-bottom:18px">
+        <h1 class="page-title mb-0">Schedule</h1>
+        <div class="seg" role="group" aria-label="Schedule view">
+          <button class="seg__btn" type="button" data-cal-view="week" aria-pressed="true">Week</button>
+          <button class="seg__btn" type="button" data-cal-view="month" aria-pressed="false">Month</button>
+          <button class="seg__btn" type="button" data-cal-view="agenda" aria-pressed="false">Agenda</button>
+        </div>
+      </div>
+
+      <section id="cal-week" aria-label="Week view">
+        <div class="card">
+          <div class="card__head">
+            <div><h3 class="mb-0">This week</h3>
+              <p class="card__hint">24–28 November 2026 · all times in your display timezone</p></div>
+            <span class="badge badge--brand">6 sessions</span>
+          </div>
+          <div class="table__wrap">
+            <table class="table table--stack">
+              <thead>
+                <tr><th>Day</th><th>Time</th><th>Subject</th><th>Topic</th><th>Faculty</th><th>Mode</th><th>Place</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Day"><strong>Mon 24 Nov</strong></td>
+                  <td data-label="Time" class="num">09:00–10:00</td>
+                  <td data-label="Subject"><strong>DEN-101</strong> Oral Anatomy</td>
+                  <td data-label="Topic">Periodontal anatomy</td>
+                  <td data-label="Faculty">Dr. R. Kulkarni</td>
+                  <td data-label="Mode"><span class="badge badge--info"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg><span>Live online</span></span></td>
+                  <td data-label="Place">Zoom</td>
+                </tr>
+                <tr>
+                  <td data-label="Day"><strong>Tue 25 Nov</strong></td>
+                  <td data-label="Time" class="num">11:00–13:00</td>
+                  <td data-label="Subject"><strong>DEN-103</strong> Infection Control</td>
+                  <td data-label="Topic">Sterilisation practical</td>
+                  <td data-label="Faculty">Dr. P. Nwosu</td>
+                  <td data-label="Mode"><span class="badge badge--warn">In person</span></td>
+                  <td data-label="Place">Lab 2</td>
+                </tr>
+                <tr>
+                  <td data-label="Day"><strong>Wed 26 Nov</strong></td>
+                  <td data-label="Time" class="num">09:00–10:00</td>
+                  <td data-label="Subject"><strong>DEN-102</strong> Dental Radiology</td>
+                  <td data-label="Topic">Reading a periapical film</td>
+                  <td data-label="Faculty">Dr. S. Adeyemi</td>
+                  <td data-label="Mode"><span class="badge badge--info"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg><span>Live online</span></span></td>
+                  <td data-label="Place">Zoom</td>
+                </tr>
+                <tr>
+                  <td data-label="Day"><strong>Thu 27 Nov</strong></td>
+                  <td data-label="Time" class="num">14:00–16:00</td>
+                  <td data-label="Subject"><strong>DEN-101</strong> Oral Anatomy</td>
+                  <td data-label="Topic">Tooth morphology — practical</td>
+                  <td data-label="Faculty">Dr. R. Kulkarni</td>
+                  <td data-label="Mode"><span class="badge badge--warn">In person</span></td>
+                  <td data-label="Place">Pre-clinical lab</td>
+                </tr>
+                <tr>
+                  <td data-label="Day"><strong>Fri 28 Nov</strong></td>
+                  <td data-label="Time" class="num">10:00–11:00</td>
+                  <td data-label="Subject"><strong>DEN-102</strong> Dental Radiology</td>
+                  <td data-label="Topic">Monthly quiz #3</td>
+                  <td data-label="Faculty">Dr. S. Adeyemi</td>
+                  <td data-label="Mode"><span class="badge badge--brand">Assessment</span></td>
+                  <td data-label="Place">Computer room</td>
+                </tr>
+                <tr>
+                  <td data-label="Day"><strong>Fri 28 Nov</strong></td>
+                  <td data-label="Time" class="num">13:00–16:00</td>
+                  <td data-label="Subject"><strong>DEN-103</strong> Infection Control</td>
+                  <td data-label="Topic">Community clinic observation</td>
+                  <td data-label="Faculty">Ms. A. Okafor</td>
+                  <td data-label="Mode"><span class="badge badge--warn">In person</span></td>
+                  <td data-label="Place">Community clinic</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint" style="margin-top:10px">Switch to <strong>Month</strong> to see the whole term, or
+            <strong>Agenda</strong> for the next 14 days. The view you choose is remembered.</p>
+        </div>
+      </section>
+
+      <div id="cal-agenda" hidden>
+      <div class="grid grid--4 section" style="gap:10px">
+        <div class="card card--tight" style="text-align:center"><div class="text-sm text-muted"><time data-utc-offset="0" data-fmt="date">Today</time></div><strong>2 events</strong></div>
+        <div class="card card--tight" style="text-align:center"><div class="text-sm text-muted"><time data-utc-offset="1440" data-fmt="date">Tomorrow</time></div><strong>1 event</strong></div>
+        <div class="card card--tight" style="text-align:center"><div class="text-sm text-muted"><time data-utc-offset="2880" data-fmt="date">+2 days</time></div><strong>1 lab</strong></div>
+        <div class="card card--tight" style="text-align:center"><div class="text-sm text-muted"><time data-utc-offset="4320" data-fmt="date">+3 days</time></div><strong>1 deadline</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3 class="mb-0">Next 14 days</h3></div>
+        <ul class="list">
+          <li class="list__item">
+            <span class="role-card__icon" style="width:36px;height:36px"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-101 · Periodontal scaling demonstration</p>
+              <p class="list__meta"><time data-utc-offset="12" data-fmt="datetime">today</time> · 60 min · online</p>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="student-live.html">Join</a>
+          </li>
+          <li class="list__item">
+            <span class="role-card__icon" style="width:36px;height:36px"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-102 · Monthly quiz #3 closes</p>
+              <p class="list__meta"><time data-utc-offset="4320" data-fmt="datetime">in 3 days</time> · 45 min · online</p>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="student-exam.html">Open</a>
+          </li>
+          <li class="list__item">
+            <span class="role-card__icon" style="width:36px;height:36px"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-103 · Infection control practical</p>
+              <p class="list__meta"><time data-utc-offset="3000" data-fmt="datetime">in 2 days</time> · 120 min · Lagos teaching lab</p>
+            </div>
+            <span class="badge badge--warn">In person</span>
+          </li>
+          <li class="list__item">
+            <span class="role-card__icon" style="width:36px;height:36px"><svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-102 · Radiology interpretation workshop</p>
+              <p class="list__meta"><time data-utc-offset="1560" data-fmt="datetime">tomorrow</time> · 60 min · online</p>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="student-live.html">Details</a>
+          </li>
+          <li class="list__item">
+            <span class="role-card__icon" style="width:36px;height:36px"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">Public holiday — no classes</p>
+              <p class="list__meta"><time data-utc-offset="7200" data-fmt="date">in 5 days</time></p>
+            </div>
+            <span class="badge">Holiday</span>
+          </li>
+        </ul>
+      </div>
+      </div>
+
+      <section id="cal-month" class="card card--flush" aria-label="Month view" hidden></section>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/calendar.js"></script>
+</body>
+</html>

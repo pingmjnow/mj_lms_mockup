@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="Synthetic bitewing radiograph showing premolars and molars with one restored occlusal surface">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="45%" r="80%">
+      <stop offset="0" stop-color="#2e3a44"/>
+      <stop offset=".7" stop-color="#101820"/>
+      <stop offset="1" stop-color="#05080a"/>
+    </radialGradient>
+    <linearGradient id="e2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3f5f6"/>
+      <stop offset="1" stop-color="#8c969c"/>
+    </linearGradient>
+    <linearGradient id="d2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe4e7"/>
+      <stop offset="1" stop-color="#8f999f"/>
+    </linearGradient>
+    <filter id="g2">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="3"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".13"/></feComponentTransfer>
+    </filter>
+    <filter id="s2"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+
+  <rect width="640" height="300" fill="url(#bg2)"/>
+  <ellipse cx="320" cy="170" rx="300" ry="90" fill="#7d878d" opacity=".12" filter="url(#s2)"/>
+
+  <g transform="translate(120,60)">
+    <rect x="-26" y="0" width="52" height="54" rx="14" fill="url(#e2)"/>
+    <path d="M-18 48 C-18 96 -27 132 -23 160 C-21 176 -7 177 -6 160 C-5 132 -5 92 -5 48 Z" fill="url(#d2)"/>
+  </g>
+  <g transform="translate(228,56)">
+    <rect x="-28" y="0" width="56" height="58" rx="15" fill="url(#e2)"/>
+    <path d="M-20 52 C-20 100 -30 140 -26 168 C-24 185 -8 186 -7 168 C-6 138 -6 96 -6 52 Z" fill="url(#d2)"/>
+    <rect x="-14" y="8" width="30" height="14" rx="4" fill="#fff" opacity=".9"/>
+  </g>
+  <g transform="translate(340,58)">
+    <rect x="-31" y="0" width="62" height="60" rx="16" fill="url(#e2)"/>
+    <path d="M-23 54 C-23 104 -34 146 -29 176 C-27 194 -10 195 -9 176 C-8 144 -8 100 -8 54 Z" fill="url(#d2)"/>
+    <path d="M2 54 C2 100 -1 142 1 172 C3 189 18 190 19 172 C21 142 12 100 12 54 Z" fill="url(#d2)" opacity=".93"/>
+  </g>
+  <g transform="translate(462,54)">
+    <rect x="-34" y="0" width="68" height="64" rx="17" fill="url(#e2)"/>
+    <path d="M-26 58 C-26 108 -38 152 -33 184 C-31 203 -13 204 -12 184 C-11 150 -11 106 -11 58 Z" fill="url(#d2)"/>
+    <path d="M3 58 C3 104 0 148 2 180 C4 198 19 199 20 180 C22 148 13 104 13 58 Z" fill="url(#d2)" opacity=".93"/>
+  </g>
+
+  <g opacity=".1" stroke="#cfd8dc" stroke-width="1.1" fill="none">
+    <path d="M60 258c60 10 120 -8 180 6s120 14 180 0 100 -14 140 -4"/>
+    <path d="M50 228c64 8 124 -10 184 2s116 12 176 -2 96 -10 136 -2"/>
+  </g>
+
+  <rect width="640" height="300" fill="#000" filter="url(#g2)" opacity=".5"/>
+  <rect width="640" height="300" fill="none" stroke="#000" stroke-width="16" opacity=".32"/>
+</svg>

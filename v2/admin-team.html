@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team page — DentaLearn Admin</title>
+<meta name="description" content="Manage the people shown on the public About us page.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="admin-team">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between">
+        <div>
+          <h1 class="page-title mb-0">Team page</h1>
+          <p class="text-muted text-sm mb-0">Who appears on the public <a href="about.html">About us</a> page</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="about.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg> View public page
+        </a>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card__head">
+          <div><h3 class="mb-0">Published members</h3><p class="card__hint">6 people · drag to reorder</p></div>
+        </div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead><tr><th>Name</th><th>Role</th><th>Bio</th><th>Photo</th><th>Visible</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Name"><strong>Dr. R. Kulkarni</strong></td>
+                <td data-label="Role">Programme Lead</td>
+                <td data-label="Bio">Oral anatomy and dental histology…</td>
+                <td data-label="Photo"><span class="badge badge--ok">Added</span></td>
+                <td data-label="Visible"><label class="switch"><input type="checkbox" checked aria-label="Visible"><span></span></label></td>
+              </tr>
+              <tr>
+                <td data-label="Name"><strong>Dr. S. Adeyemi</strong></td>
+                <td data-label="Role">Dental Radiology</td>
+                <td data-label="Bio">Radiographic interpretation…</td>
+                <td data-label="Photo"><span class="badge badge--ok">Added</span></td>
+                <td data-label="Visible"><label class="switch"><input type="checkbox" checked aria-label="Visible"><span></span></label></td>
+              </tr>
+              <tr>
+                <td data-label="Name"><strong>Dr. P. Nwosu</strong></td>
+                <td data-label="Role">Infection Control</td>
+                <td data-label="Bio">Sterilisation and preventive practice…</td>
+                <td data-label="Photo"><span class="badge badge--ok">Added</span></td>
+                <td data-label="Visible"><label class="switch"><input type="checkbox" checked aria-label="Visible"><span></span></label></td>
+              </tr>
+              <tr>
+                <td data-label="Name"><strong>Dr. M. Musa</strong></td>
+                <td data-label="Role">Academic Coordinator</td>
+                <td data-label="Bio">Batch monitoring and sign-off…</td>
+                <td data-label="Photo"><span class="badge badge--ok">Added</span></td>
+                <td data-label="Visible"><label class="switch"><input type="checkbox" checked aria-label="Visible"><span></span></label></td>
+              </tr>
+              <tr>
+                <td data-label="Name"><strong>Ms. A. Okafor</strong></td>
+                <td data-label="Role">Clinical Supervisor</td>
+                <td data-label="Bio">Practical sessions and logbook…</td>
+                <td data-label="Photo"><span class="badge badge--ok">Added</span></td>
+                <td data-label="Visible"><label class="switch"><input type="checkbox" checked aria-label="Visible"><span></span></label></td>
+              </tr>
+              <tr>
+                <td data-label="Name"><strong>Mr. J. Emmanuel</strong></td>
+                <td data-label="Role">Student Administration</td>
+                <td data-label="Bio">Enrolment and timetabling…</td>
+                <td data-label="Photo"><span class="badge badge--warn">Missing</span></td>
+                <td data-label="Visible"><label class="switch"><input type="checkbox" aria-label="Visible"><span></span></label></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="card__head"><h3 class="mb-0">Add a member</h3></div>
+          <form onsubmit="return false">
+            <div class="form-field"><label for="t-name">Full name</label><input class="input" id="t-name"></div>
+            <div class="form-field"><label for="t-role">Role line</label><input class="input" id="t-role" placeholder="e.g. Clinical Supervisor"></div>
+            <div class="form-field"><label for="t-bio">Short biography</label><textarea class="input" id="t-bio" rows="3"></textarea></div>
+            <div class="form-field">
+              <label for="t-photo">Photograph</label>
+              <input class="input" id="t-photo" type="file" accept="image/*">
+              <p class="hint">Resized and stored privately; shown only on the public team page.</p>
+            </div>
+            <button class="btn" type="button" onclick="DL.toast('Team member added (simulated)')">Add member</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card__head"><h3 class="mb-0">Notes</h3></div>
+          <ul class="list text-sm">
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-eye"></use></svg><div>Only people marked visible appear on the website</div></li>
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-users"></use></svg><div>A team entry does not create a login account</div></li>
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-lock"></use></svg><div>Photographs are public by definition — do not use a personal photo you would not publish</div></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignments &amp; grading — DentaLearn Faculty</title>
+<meta name="description" content="Create assignments, review submissions and return marks with feedback.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="instructor-assignments">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between">
+        <div>
+          <h1 class="page-title mb-0">Assignments &amp; grading</h1>
+          <p class="text-muted text-sm mb-0">DEN-101 · Oral Anatomy &amp; Dental Histology · 35 students</p>
+        </div>
+        <button class="btn btn--sm" type="button" data-open="#new-modal">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> New assignment
+        </button>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card__head">
+          <div><h3 class="mb-0">Open assignments</h3><p class="card__hint">Marks feed the continuous-assessment column</p></div>
+        </div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead><tr><th>Assignment</th><th>Released</th><th>Due</th><th class="num">Marks</th><th class="num">Submitted</th><th>Status</th><th><span class="sr-only">Action</span></th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Assignment"><strong>Tooth morphology worksheet</strong></td>
+                <td data-label="Released" class="num">12 Nov</td>
+                <td data-label="Due" class="num">19 Nov</td>
+                <td data-label="Marks" class="num">20</td>
+                <td data-label="Submitted" class="num">33 / 35</td>
+                <td data-label="Status"><span class="badge badge--warn"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>Marking</span></span></td>
+                <td data-label="Action"><a class="btn btn--ghost btn--sm" href="#grading-sheet">Grade</a></td>
+              </tr>
+              <tr>
+                <td data-label="Assignment"><strong>Histology labelling exercise</strong></td>
+                <td data-label="Released" class="num">30 Oct</td>
+                <td data-label="Due" class="num">6 Nov</td>
+                <td data-label="Marks" class="num">20</td>
+                <td data-label="Submitted" class="num">35 / 35</td>
+                <td data-label="Status"><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Graded</span></span></td>
+                <td data-label="Action"><a class="btn btn--ghost btn--sm" href="#grading-sheet">Grade</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="grading-sheet">
+        <div class="card__head">
+          <div><h3 class="mb-0">Grading sheet — Tooth morphology worksheet</h3>
+            <p class="card__hint">33 of 35 submitted · marks out of 20 · a blank mark means “not yet marked”, never zero</p></div>
+          <span class="badge badge--warn">25 still to mark</span>
+        </div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead>
+              <tr><th>Student</th><th>Submitted</th><th class="num">Marks /20</th><th>Late</th><th>Feedback</th><th>State</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Student"><strong>Amina Okafor</strong><br><span class="text-muted text-sm mono">DEN/2026/014</span></td>
+                <td data-label="Submitted">18 Nov, 4:12 PM · <button class="linkbtn" type="button" onclick="DL.toast('Opening the attachment (simulated)')">View Attachment</button></td>
+                <td data-label="Marks /20"><input class="input" type="number" min="0" max="20" value="16" data-marks aria-label="Marks for Amina Okafor out of 20" style="max-width:90px"></td>
+                <td data-label="Late"><input type="checkbox" aria-label="Late submission for Amina Okafor"></td>
+                <td data-label="Feedback"><input class="input" value="Good identification. Add the differential diagnosis." data-feedback aria-label="Feedback for Amina Okafor"></td>
+                <td data-label="State"><span class="badge badge--ok" data-mark-state>Marked</span></td>
+              </tr>
+              <tr data-late-row>
+                <td data-label="Student"><strong>Chinedu Eze</strong><br><span class="text-muted text-sm mono">DEN/2026/008</span></td>
+                <td data-label="Submitted">19 Nov, 11:58 PM · <button class="linkbtn" type="button" onclick="DL.toast('Opening the attachment (simulated)')">View Attachment</button></td>
+                <td data-label="Marks /20"><input class="input" type="number" min="0" max="20" data-marks aria-label="Marks for Chinedu Eze out of 20" style="max-width:90px"></td>
+                <td data-label="Late"><input type="checkbox" checked aria-label="Late submission for Chinedu Eze"></td>
+                <td data-label="Feedback"><input class="input" data-feedback aria-label="Feedback for Chinedu Eze" placeholder="Feedback"></td>
+                <td data-label="State"><span class="badge badge--warn" data-mark-state>Late</span></td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong>Fatima Bello</strong><br><span class="text-muted text-sm mono">DEN/2026/021</span></td>
+                <td data-label="Submitted"><span class="badge badge--bad">Not submitted</span></td>
+                <td data-label="Marks /20"><input class="input" type="number" disabled aria-label="Marks for Fatima Bello (not submitted)" style="max-width:90px"></td>
+                <td data-label="Late"><input type="checkbox" disabled aria-label="Late submission for Fatima Bello"></td>
+                <td data-label="Feedback"><input class="input" disabled aria-label="Feedback for Fatima Bello"></td>
+                <td data-label="State"><span class="badge badge--bad">Not submitted</span></td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong>Ngozi Eze</strong><br><span class="text-muted text-sm mono">DEN/2026/005</span></td>
+                <td data-label="Submitted">17 Nov, 9:03 AM · <button class="linkbtn" type="button" onclick="DL.toast('Opening the attachment (simulated)')">View Attachment</button></td>
+                <td data-label="Marks /20"><input class="input" type="number" min="0" max="20" value="18" data-marks aria-label="Marks for Ngozi Eze out of 20" style="max-width:90px"></td>
+                <td data-label="Late"><input type="checkbox" aria-label="Late submission for Ngozi Eze"></td>
+                <td data-label="Feedback"><input class="input" value="Clear labelling throughout." data-feedback aria-label="Feedback for Ngozi Eze"></td>
+                <td data-label="State"><span class="badge badge--ok" data-mark-state>Marked</span></td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong>Samuel Adeyemi</strong><br><span class="text-muted text-sm mono">DEN/2026/003</span></td>
+                <td data-label="Submitted">18 Nov, 6:40 PM · <button class="linkbtn" type="button" onclick="DL.toast('Opening the attachment (simulated)')">View Attachment</button></td>
+                <td data-label="Marks /20"><input class="input" type="number" min="0" max="20" data-marks aria-label="Marks for Samuel Adeyemi out of 20" style="max-width:90px"></td>
+                <td data-label="Late"><input type="checkbox" aria-label="Late submission for Samuel Adeyemi"></td>
+                <td data-label="Feedback"><input class="input" data-feedback aria-label="Feedback for Samuel Adeyemi" placeholder="Feedback"></td>
+                <td data-label="State"><span class="badge" data-mark-state>Not marked</span></td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong>Grace Adeyemi</strong><br><span class="text-muted text-sm mono">DEN/2026/009</span></td>
+                <td data-label="Submitted">19 Nov, 9:12 AM · <button class="linkbtn" type="button" onclick="DL.toast('Opening the attachment (simulated)')">View Attachment</button></td>
+                <td data-label="Marks /20"><input class="input" type="number" min="0" max="20" data-marks aria-label="Marks for Grace Adeyemi out of 20" style="max-width:90px"></td>
+                <td data-label="Late"><input type="checkbox" aria-label="Late submission for Grace Adeyemi"></td>
+                <td data-label="Feedback"><input class="input" data-feedback aria-label="Feedback for Grace Adeyemi" placeholder="Feedback"></td>
+                <td data-label="State"><span class="badge" data-mark-state>Not marked</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="row row--between" style="margin-top:12px;gap:10px;flex-wrap:wrap">
+          <p class="hint mb-0">Marks save per row. Students see a mark and its feedback as soon as you save, before
+            semester results are published.</p>
+          <button class="btn" type="button" id="save-marks">
+            <svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg> Save
+          </button>
+        </div>
+      </div>
+
+      <div class="modal" id="new-modal" role="dialog" aria-modal="true" aria-labelledby="new-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="new-title">New assignment</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <div class="form-field"><label for="n-title">Title</label><input class="input" id="n-title" placeholder="e.g. Chairside infection control report"></div>
+          <div class="form-field"><label for="n-inst">Instructions</label><textarea class="input" id="n-inst" rows="3"></textarea></div>
+          <div class="grid grid--2">
+            <div class="form-field"><label for="n-rel">Release date</label><input class="input" id="n-rel" type="date"></div>
+            <div class="form-field"><label for="n-due">Due date</label><input class="input" id="n-due" type="date"></div>
+          </div>
+          <div class="form-field"><label for="n-marks">Maximum marks</label><input class="input" id="n-marks" type="number" value="20"></div>
+          <div class="btn-row">
+            <button class="btn" type="button" data-close onclick="DL.toast('Assignment created as a draft (simulated)')">Create draft</button>
+            <button class="btn btn--ghost" data-close type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

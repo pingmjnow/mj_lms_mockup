@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live classroom — DentaLearn Student Hub</title>
+<meta name="description" content="Simulated live class: participant tiles, participant list, chat and call controls.">
+<meta name="theme-color" content="#0C1116">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body class="call-mode" data-page="student-classroom" data-chrome="bare">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="call">
+
+  <header class="call__top">
+    <div class="call__brand">
+      <span class="rail-brand__mark"><svg class="icon" aria-hidden="true"><use href="#i-tooth"></use></svg></span>
+      <div>
+        <h1 class="call__title">DEN-101 · Periodontal scaling demonstration</h1>
+        <span class="call__sub">Host: Dr. R. Kulkarni · DentaLearn Live</span>
+      </div>
+    </div>
+    <span class="call__top-spacer"></span>
+    <span class="call__chip call__chip--hide-sm"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> <span id="call-count">35</span> participants</span>
+    <span class="call__chip call__rec call__chip--hide-sm"><span class="dot" aria-hidden="true"></span> Recording</span>
+    <span class="call__chip" id="call-clock" role="timer">00:12:34</span>
+    <span class="call__chip call__chip--hide-sm">Prototype · S36</span>
+  </header>
+
+  <div class="call__body">
+    <main class="call__stage" id="main" tabindex="-1">
+      <div class="call__grid" id="call-grid" aria-label="Participant video tiles"></div>
+
+      <div class="call__foot">
+        <span>Attendance recorded from
+          <strong style="color:#C7D6DB"><time data-utc-offset="0" data-fmt="time">now</time></strong></span>
+        <span class="call__pager">
+          <span id="call-page-info">Showing 1–12 of 35</span>
+          <button type="button" id="call-prev" disabled aria-label="Previous page of participants">Prev</button>
+          <button type="button" id="call-next" aria-label="Next page of participants">Next</button>
+        </span>
+      </div>
+    </main>
+
+    <aside class="call__side is-open" id="side" aria-label="Meeting panel">
+      <div class="side__tabs" role="tablist">
+        <button class="side__tab" id="tab-parts" role="tab" aria-selected="true" aria-controls="pane-parts" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Participants
+          <span class="side__count" id="side-count">35</span>
+        </button>
+        <button class="side__tab" id="tab-chat" role="tab" aria-selected="false" aria-controls="pane-chat" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg> Chat
+        </button>
+      </div>
+
+      <div class="side__pane" id="pane-parts" role="tabpanel" aria-labelledby="tab-parts">
+        <div class="side__search">
+          <label class="sr-only" for="part-search">Search participants</label>
+          <input id="part-search" type="search" placeholder="Search participants">
+        </div>
+        <span class="side__label">Host</span>
+        <div class="side__list" id="call-host">
+          <div class="part">
+            <span class="part__av" aria-hidden="true">RK</span>
+            <span class="part__name">Dr. R. Kulkarni <span class="part__role">HOST</span></span>
+            <span class="part__icons"><svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg></span>
+          </div>
+        </div>
+        <span class="side__label">Students <span id="student-count">(34)</span></span>
+        <div class="side__list" id="call-parts"></div>
+      </div>
+
+      <div class="side__pane" id="pane-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
+        <div class="chat">
+          <div class="chat__list" id="chat-list">
+            <div class="msg">
+              <div class="msg__meta"><span class="msg__who">Dr. R. Kulkarni</span><span class="msg__time">12:02</span></div>
+              <p class="msg__body">Welcome everyone. We will start with the anterior sextant today.</p>
+            </div>
+            <div class="msg">
+              <div class="msg__meta"><span class="msg__who">Chinedu Eze</span><span class="msg__time">12:04</span></div>
+              <p class="msg__body">Can you show the Gracey curette angulation again?</p>
+            </div>
+            <div class="msg">
+              <div class="msg__meta"><span class="msg__who">Dr. R. Kulkarni</span><span class="msg__time">12:05</span></div>
+              <p class="msg__body">Yes — sharing the radiograph now, then we will come back to technique.</p>
+            </div>
+          </div>
+          <form class="chat__input" id="chat-form" onsubmit="return false">
+            <label class="sr-only" for="chat-input">Message to everyone</label>
+            <input id="chat-input" placeholder="Message to everyone…" autocomplete="off">
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="call__bar" role="toolbar" aria-label="Call controls">
+    <button class="ctrl" id="btn-mic" type="button" aria-pressed="false">
+      <span class="ctrl__icon"><svg class="icon" aria-hidden="true" id="mic-icon"><use href="#i-mic"></use></svg></span>
+      <span id="mic-label">Mute</span>
+    </button>
+    <button class="ctrl" id="btn-cam" type="button" aria-pressed="false">
+      <span class="ctrl__icon"><svg class="icon" aria-hidden="true" id="cam-icon"><use href="#i-video"></use></svg></span>
+      <span id="cam-label">Stop video</span>
+    </button>
+    <span class="call__bar-sep" aria-hidden="true"></span>
+    <button class="ctrl" id="btn-parts" type="button" aria-pressed="true">
+      <span class="ctrl__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
+        <span class="ctrl__badge" id="badge-parts">35</span></span>
+      <span>Participants</span>
+    </button>
+    <button class="ctrl" id="btn-chat" type="button" aria-pressed="false">
+      <span class="ctrl__icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
+        <span class="ctrl__badge" id="badge-chat" hidden>2</span></span>
+      <span>Chat</span>
+    </button>
+    <button class="ctrl" id="btn-share" type="button">
+      <span class="ctrl__icon"><svg class="icon" aria-hidden="true"><use href="#i-screen"></use></svg></span>
+      <span>Share</span>
+    </button>
+    <button class="ctrl" id="btn-react" type="button">
+      <span class="ctrl__icon"><svg class="icon" aria-hidden="true"><use href="#i-smile"></use></svg></span>
+      <span>React</span>
+    </button>
+    <button class="ctrl" id="btn-hand" type="button" aria-pressed="false">
+      <span class="ctrl__icon"><svg class="icon" aria-hidden="true"><use href="#i-hand"></use></svg></span>
+      <span>Raise hand</span>
+    </button>
+    <button class="ctrl" id="btn-more" type="button">
+      <span class="ctrl__icon"><svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg></span>
+      <span>More</span>
+    </button>
+    <span class="call__bar-sep" aria-hidden="true"></span>
+    <button class="ctrl ctrl--leave" id="btn-leave" type="button">
+      <span class="ctrl__icon"><svg class="icon" aria-hidden="true"><use href="#i-exit"></use></svg></span>
+      <span>Leave</span>
+    </button>
+  </div>
+</div>
+
+<div class="modal" id="leave-modal" role="dialog" aria-modal="true" aria-labelledby="leave-title">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <h2 id="leave-title">Leave the class?</h2>
+      <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <p class="text-sm" id="leave-body">You joined at <strong><time data-utc-offset="0" data-fmt="time">now</time></strong>.
+      Leaving early may put you below the 75% threshold for the course.</p>
+    <dl class="kv text-sm">
+      <dt>Connected</dt><dd id="leave-duration">12 min</dd>
+      <dt>Session</dt><dd>DEN-101 · 60 min</dd>
+    </dl>
+    <div class="btn-row" style="margin-top:16px">
+      <a class="btn btn--danger" href="student-live.html" id="leave-cta">Leave meeting</a>
+      <button class="btn btn--ghost" data-close type="button">Stay</button>
+    </div>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

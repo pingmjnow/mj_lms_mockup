@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post an announcement — DentaLearn Faculty</title>
+<meta name="description" content="Publish a notice to a course or the whole batch.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="instructor-announcements">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <h1 class="page-title">Post an announcement</h1>
+      <p class="text-muted text-sm">Notices stay visible in the student's announcement list even after they dismiss the
+        alert.</p>
+
+      <div class="grid grid--sidebar">
+        <div class="card">
+          <div class="card__head">
+            <div><h3 class="mb-0">Recent notices</h3><p class="card__hint">Published by you</p></div>
+          </div>
+          <ul class="list">
+            <li class="list__item">
+              <span class="role-card__icon" style="width:38px;height:38px"><svg class="icon" aria-hidden="true"><use href="#i-announce"></use></svg></span>
+              <div style="flex:1;min-width:0">
+                <p class="list__title mb-0">Thursday's practical moves to Lab 2</p>
+                <p class="list__meta">Batch 2026/2027 · published <time data-utc-offset="-2880" data-fmt="datetime">2 days ago</time></p>
+              </div>
+              <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>Published</span></span>
+            </li>
+            <li class="list__item">
+              <span class="role-card__icon" style="width:38px;height:38px"><svg class="icon" aria-hidden="true"><use href="#i-announce"></use></svg></span>
+              <div style="flex:1;min-width:0">
+                <p class="list__title mb-0">DEN-102 quiz opens Friday</p>
+                <p class="list__meta">DEN-102 only · published <time data-utc-offset="-10080" data-fmt="datetime">last week</time></p>
+              </div>
+              <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>Published</span></span>
+            </li>
+            <li class="list__item">
+              <span class="role-card__icon" style="width:38px;height:38px"><svg class="icon" aria-hidden="true"><use href="#i-announce"></use></svg></span>
+              <div style="flex:1;min-width:0">
+                <p class="list__title mb-0">Sterilisation protocol update</p>
+                <p class="list__meta">Draft · not yet visible</p>
+              </div>
+              <span class="badge">Draft</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>New notice</h3>
+          <form onsubmit="return false">
+            <div class="form-field">
+              <label for="an-scope">Audience</label>
+              <select class="select" id="an-scope">
+                <option selected>All my courses</option>
+                <option>DEN-101 · Oral Anatomy</option>
+                <option>DEN-102 · Dental Radiology</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="an-title">Title</label>
+              <input class="input" id="an-title" placeholder="e.g. Lab 2 is closed on Thursday">
+            </div>
+            <div class="form-field">
+              <label for="an-body">Message</label>
+              <textarea class="input" id="an-body" rows="4"></textarea>
+            </div>
+            <div class="switch">
+              <div class="switch__body">
+                <p class="switch__title">Pin to the top</p>
+                <p class="switch__hint">Keeps the notice above normal announcements</p>
+              </div>
+              <input type="checkbox" aria-label="Pin to the top">
+            </div>
+            <div class="switch">
+              <div class="switch__body">
+                <p class="switch__title">Email the batch as well</p>
+                <p class="switch__hint">One email per notice, not per course</p>
+              </div>
+              <input type="checkbox" checked aria-label="Email the batch as well">
+            </div>
+            <button class="btn btn--block" type="button" style="margin-top:14px"
+              onclick="DL.toast('Announcement published to the batch (simulated)')">
+              <svg class="icon" aria-hidden="true"><use href="#i-announce"></use></svg> Publish
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="note">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <div><p class="mb-0">There is no SMS in this phase. Email is the only outbound channel, and the notice remains
+          readable in the portal regardless.</p></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="DentaLearn">
+  <rect width="32" height="32" rx="8" fill="#8A2F49"/>
+  <g transform="translate(2.2 2.2) scale(1.15)">
+    <path d="M12 4c-2.5 0-3.4 1.4-5 1.4S4.2 6.3 4.2 8.2c0 2.6 1.3 3.9 1.8 6.4.4 2 .6 5.4 2 5.4 1.1 0 1.3-2.4 1.7-4.3.3-1.5 1.1-2.6 2.3-2.6s2 1.1 2.3 2.6c.4 1.9.6 4.3 1.7 4.3 1.4 0 1.6-3.4 2-5.4.5-2.5 1.8-3.8 1.8-6.4 0-1.9-1.3-2.8-2.8-2.8S14.5 4 12 4z" fill="#FCFAF7" stroke="#8A2F49" stroke-width="1.1" stroke-linejoin="round"/>
+  </g>
+</svg>

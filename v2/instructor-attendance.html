@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance manager — DentaLearn Faculty</title>
+<meta name="description" content="Hybrid attendance: automatic Zoom minutes with an audited manual override.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="instructor-attendance">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between" style="margin-bottom:6px">
+        <div>
+          <h1 class="page-title mb-0">DEN-101 · Periodontal scaling demonstration</h1>
+          <p class="text-muted text-sm mb-0"><span class="badge badge--info">Online · Zoom</span>
+            <time data-utc-offset="12" data-fmt="date">today</time> · 60 min scheduled</p>
+        </div>
+      </div>
+
+      <div class="row" style="gap:8px;margin-bottom:14px">
+        <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>31 present</span></span>
+        <span class="badge badge--bad"><svg class="icon" aria-hidden="true"><use href="#i-xCircle"></use></svg><span>3 absent</span></span>
+        <span class="badge badge--info"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span>1 excused</span></span>
+        <span class="text-sm text-muted">of 35 enrolled · threshold 75% of 60 min</span>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h3 class="mb-0">Attendance register</h3>
+            <p class="card__hint">Zoom minutes sync automatically; overrides log your name, time and reason.
+              <button class="help" data-help="override-reason" aria-label="More information about overrides">?</button>
+            </p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--ghost btn--sm" id="sync-zoom" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-video"></use></svg> Sync Zoom attendance
+            </button>
+            <button class="btn btn--ghost btn--sm" type="button">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead>
+              <tr>
+                <th>Student</th><th>Student ID</th><th class="num">Zoom minutes</th>
+                <th>Auto status</th><th>Final</th><th>Override</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Student"><strong data-student-name>Amina Okafor</strong><br>
+                  <span class="text-sm text-muted" data-audit hidden>Overridden · reason logged</span></td>
+                <td data-label="Student ID" class="mono">DEN/2026/014</td>
+                <td data-label="Zoom minutes" class="num">58 / 60</td>
+                <td data-label="Auto status"><span class="badge badge--ok">Present</span></td>
+                <td data-label="Final"><span class="badge badge--ok" data-final><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Present</span></span></td>
+                <td data-label="Override">
+                  <label class="sr-only" for="att-1">Override attendance for Amina Okafor</label>
+                  <select class="select js-attendance" id="att-1" style="min-height:38px">
+                    <option selected>Present</option><option>Absent</option><option>Excused</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong data-student-name>Chinedu Eze</strong><br>
+                  <span class="text-sm text-muted" data-audit hidden>Overridden · reason logged</span></td>
+                <td data-label="Student ID" class="mono">DEN/2026/008</td>
+                <td data-label="Zoom minutes" class="num">52 / 60</td>
+                <td data-label="Auto status"><span class="badge badge--ok">Present</span></td>
+                <td data-label="Final"><span class="badge badge--ok" data-final><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Present</span></span></td>
+                <td data-label="Override">
+                  <label class="sr-only" for="att-2">Override attendance for Chinedu Eze</label>
+                  <select class="select js-attendance" id="att-2" style="min-height:38px">
+                    <option selected>Present</option><option>Absent</option><option>Excused</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong data-student-name>Fatima Bello</strong><br>
+                  <span class="text-sm text-muted" data-audit hidden>Overridden · reason logged</span></td>
+                <td data-label="Student ID" class="mono">DEN/2026/021</td>
+                <td data-label="Zoom minutes" class="num">18 / 60</td>
+                <td data-label="Auto status"><span class="badge badge--bad">Absent</span></td>
+                <td data-label="Final"><span class="badge badge--info" data-final><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span>Excused</span></span></td>
+                <td data-label="Override">
+                  <label class="sr-only" for="att-3">Override attendance for Fatima Bello</label>
+                  <select class="select js-attendance" id="att-3" style="min-height:38px">
+                    <option>Present</option><option>Absent</option><option selected>Excused</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong data-student-name>Samuel Adeyemi</strong><br>
+                  <span class="text-sm text-muted" data-audit hidden>Overridden · reason logged</span></td>
+                <td data-label="Student ID" class="mono">DEN/2026/003</td>
+                <td data-label="Zoom minutes" class="num">0 / 60</td>
+                <td data-label="Auto status"><span class="badge badge--bad">Absent</span></td>
+                <td data-label="Final"><span class="badge badge--bad" data-final><svg class="icon" aria-hidden="true"><use href="#i-xCircle"></use></svg><span>Absent</span></span></td>
+                <td data-label="Override">
+                  <label class="sr-only" for="att-4">Override attendance for Samuel Adeyemi</label>
+                  <select class="select js-attendance" id="att-4" style="min-height:38px">
+                    <option>Present</option><option selected>Absent</option><option>Excused</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="hint" style="margin-top:12px">Showing 4 of 35 students. In an offline lab there is no Zoom data to
+          sync.</p>
+      </div>
+
+      <div class="note">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+        <div><p>Every override is logged with your name, time and reason, and visible to the Academic Coordinator.</p></div>
+      </div>
+
+      <div class="modal" id="override-modal" role="dialog" aria-modal="true" aria-labelledby="override-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="override-title">Override attendance</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <p class="text-sm">You are setting <strong id="override-who">the student</strong> to
+            <strong id="override-to">Absent</strong>. This replaces the automatic reading.</p>
+          <div class="form-field">
+            <label for="override-reason">Reason (required, stored permanently)</label>
+            <textarea class="textarea" id="override-reason" placeholder="e.g. Network outage verified by the local lab coordinator"></textarea>
+            <p class="hint">Be specific — the Academic Coordinator reads this at sign-off.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="override-confirm" type="button">Save override</button>
+            <button class="btn btn--ghost" id="override-cancel" type="button" data-close>Cancel</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

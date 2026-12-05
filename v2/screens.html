@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviewer map — DentaLearn prototype</title>
+<meta name="description" content="Every prototype screen, grouped by role.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="screens" data-chrome="public">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-header-slot"></div>
+
+<main id="main" class="site-main" tabindex="-1">
+  <div style="padding-top:26px">
+    <h1>Reviewer map</h1>
+    <p class="text-muted" style="max-width:72ch">Every screen, grouped by the role that uses it. Each has an ID
+      (<span class="mono">S1</span>–<span class="mono">S36</span>) in the dark pill — quote it when you send feedback.</p>
+
+    <div class="grid grid--2" id="screen-map" style="margin-top:16px"></div>
+
+    <div class="note" style="margin-top:18px">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+      <div>
+        <p><strong>How to give feedback.</strong> Write “S16: the timer is too small on my screen” — screen ID plus
+          what you saw. Behaviour listed on <a href="help.html">What’s simulated</a> is expected in a prototype;
+          anything on <a href="out-of-scope.html">Future scope</a> is not part of Phase&nbsp;1.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <a class="rail-brand" href="index.html" style="padding:0 0 12px">
+        <span class="rail-brand__mark"><svg class="icon" aria-hidden="true"><use href="#i-tooth"></use></svg></span>
+        <span class="rail-brand__text">
+          <span class="rail-brand__name">ABC Dental University</span>
+          <span class="rail-brand__sub">Delivered by DentaLearn</span>
+        </span>
+      </a>
+      <p class="text-muted" style="font-size:.82rem;max-width:34ch">Diploma in Dental Hygiene &amp; Preventive Care,
+        Republic of Liberia.</p>
+    </div>
+    <div>
+      <h3>Programme</h3>
+      <ul>
+        <li><a href="index.html#curriculum">Curriculum</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="screens.html">Reviewer map</a></li>
+        <li><a href="help.html">Prototype help</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact &amp; legal</h3>
+      <ul>
+        <li><a href="mailto:admissions@example.edu">admissions@example.edu</a></li>
+        <li><a href="privacy.html">Privacy &amp; data hosting</a></li>
+        <li>Mon–Fri, 09:00–17:00 GMT</li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__base">ABC Dental University · Delivered on DentaLearn · Prototype with sample data — not a live service</div>
+</footer>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

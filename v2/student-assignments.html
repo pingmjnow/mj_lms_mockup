@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignments — DentaLearn Student Hub</title>
+<meta name="description" content="Assignments released this semester, with submission status and feedback.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="student-assignments">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <h1 class="page-title">Assignments</h1>
+      <p class="text-muted text-sm">Continuous assessment counts for 40% of each subject. Submit before the deadline —
+        a late submission is flagged but still accepted.</p>
+
+      <div class="grid grid--3 section" style="margin-top:16px">
+        <div class="stat">
+          <p class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg> Due this week</p>
+          <p class="stat__value">1</p>
+          <p class="stat__sub">DEN-103 · community report</p>
+        </div>
+        <div class="stat">
+          <p class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg> Submitted</p>
+          <p class="stat__value">3</p>
+          <p class="stat__sub">2 graded, 1 awaiting marking</p>
+        </div>
+        <div class="stat">
+          <p class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> Average</p>
+          <p class="stat__value">76%</p>
+          <p class="stat__sub">across graded work</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div><h3 class="mb-0">This semester</h3><p class="card__hint">Newest first</p></div>
+        </div>
+        <ul class="list">
+          <li class="list__item">
+            <span class="role-card__icon" style="width:38px;height:38px"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-103 · Community oral health report</p>
+              <p class="list__meta">Released 20 Nov · due <time data-utc-offset="4320" data-fmt="datetime">28 Nov, 5:00 PM</time> · 20 marks</p>
+            </div>
+            <span class="badge badge--warn"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>Due</span></span>
+            <button class="btn btn--sm" type="button" data-open="#submit-modal">Submit</button>
+          </li>
+          <li class="list__item">
+            <span class="role-card__icon" style="width:38px;height:38px"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-102 · Radiograph interpretation set</p>
+              <p class="list__meta">Submitted 18 Nov · marked 17/20 · feedback available</p>
+            </div>
+            <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>85%</span></span>
+            <button class="btn btn--ghost btn--sm" type="button" data-open="#feedback-modal">View feedback</button>
+          </li>
+          <li class="list__item">
+            <span class="role-card__icon" style="width:38px;height:38px"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-101 · Tooth morphology worksheet</p>
+              <p class="list__meta">Submitted 12 Nov · awaiting marking</p>
+            </div>
+            <span class="badge badge--info"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span>Submitted</span></span>
+          </li>
+          <li class="list__item">
+            <span class="role-card__icon" style="width:38px;height:38px"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></span>
+            <div style="flex:1;min-width:0">
+              <p class="list__title mb-0">DEN-101 · Histology labelling exercise</p>
+              <p class="list__meta">Submitted 3 Nov · marked 18/20</p>
+            </div>
+            <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>90%</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="note">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <div><p class="mb-0">Marks here feed the continuous-assessment column of your gradebook. Quizzes and final
+          examinations are separate — see <a href="student-exam.html">Exams &amp; quizzes</a>.</p></div>
+      </div>
+
+      <div class="modal" id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="submit-title">Submit assignment</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <p class="text-sm"><strong>DEN-103 · Community oral health report</strong> — due 28 Nov, 5:00 PM.</p>
+          <div class="form-field">
+            <label for="a-file">File</label>
+            <input class="input" id="a-file" type="file">
+            <p class="hint">PDF or DOCX up to 20 MB. You can replace the file until the deadline.</p>
+          </div>
+          <div class="form-field">
+            <label for="a-note">Note to the marker <span class="text-muted">(optional)</span></label>
+            <textarea class="input" id="a-note" rows="3"></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="button" data-close onclick="DL.toast('Assignment submitted — timestamp recorded (simulated)')">Submit</button>
+            <button class="btn btn--ghost" data-close type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fb-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="fb-title">Marker feedback — DEN-102</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <dl class="kv text-sm">
+            <dt>Marks</dt><dd><strong>17 / 20</strong> (85%)</dd>
+            <dt>Marked by</dt><dd>Dr. S. Adeyemi</dd>
+            <dt>Marked</dt><dd><time data-utc-offset="-2880" data-fmt="datetime">2 days ago</time></dd>
+          </dl>
+          <p class="text-sm">Good identification of the periapical lesion. The description of the differential diagnosis
+            is thin — name at least two alternatives and say how you would exclude them.</p>
+          <div class="btn-row"><button class="btn btn--ghost" data-close type="button">Close</button></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content uploader — DentaLearn Faculty</title>
+<meta name="description" content="Upload PDFs, slides and dental images; images are optimised to WebP automatically.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="instructor-materials">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <h1 class="page-title">Course materials</h1>
+      <p class="text-muted text-sm">Uploads are private. Images are converted to WebP under 300 KB so they open on a
+        slow connection.</p>
+
+      <div class="grid grid--sidebar">
+        <div class="card">
+          <div class="card__head">
+            <div><h3 class="mb-0">DEN-102 · Dental Radiology</h3>
+              <p class="card__hint">5 materials · 1 processing</p></div>
+            <span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Published</span></span>
+          </div>
+          <div class="table__wrap">
+            <table class="table table--stack">
+              <thead><tr><th>Material</th><th>Type</th><th class="num">Size</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td data-label="Material"><strong>Radiograph chart 04 — periapical series</strong><br><span class="text-sm text-muted">Alt text present</span></td>
+                  <td data-label="Type"><span class="badge badge--brand">Image</span></td>
+                  <td data-label="Size" class="num">212 KB</td>
+                  <td data-label="Status"><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Ready</span></span></td>
+                  <td data-label="Actions">
+                    <button class="btn btn--ghost btn--sm" type="button">Replace</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Material"><strong>Intraoral technique — slides</strong></td>
+                  <td data-label="Type"><span class="badge">Slides</span></td>
+                  <td data-label="Size" class="num">1.9 MB</td>
+                  <td data-label="Status"><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg><span>Ready</span></span></td>
+                  <td data-label="Actions"><button class="btn btn--ghost btn--sm" type="button">Replace</button></td>
+                </tr>
+                <tr>
+                  <td data-label="Material"><strong>Bitewing series 02</strong><br><span class="text-sm text-muted">No alt text — add before publishing</span></td>
+                  <td data-label="Type"><span class="badge badge--brand">Image</span></td>
+                  <td data-label="Size" class="num">—</td>
+                  <td data-label="Status"><span class="badge badge--warn"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>Processing</span></span></td>
+                  <td data-label="Actions"><button class="btn btn--ghost btn--sm" type="button">Edit</button></td>
+                </tr>
+                <tr>
+                  <td data-label="Material"><strong>Radiolucency reference sheet</strong></td>
+                  <td data-label="Type"><span class="badge">PDF</span></td>
+                  <td data-label="Size" class="num">640 KB</td>
+                  <td data-label="Status"><span class="badge">Draft</span></td>
+                  <td data-label="Actions"><button class="btn btn--ghost btn--sm" type="button">Publish</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Upload a material</h3>
+          <form onsubmit="return false">
+            <div class="form-field">
+              <label for="m-title">Title</label>
+              <input class="input" id="m-title" placeholder="e.g. Periapical interpretation — part 2">
+            </div>
+            <div class="form-field">
+              <label for="m-file">File</label>
+              <input class="input" id="m-file" type="file">
+              <p class="hint">PDF, PPTX, JPG, PNG. Images are converted to WebP automatically.</p>
+            </div>
+            <div class="form-field">
+              <label for="m-alt">Alt text (images)</label>
+              <input class="input" id="m-alt" placeholder="Describe what the image shows">
+              <p class="hint">Required for images — a screen-reader user needs a description.</p>
+            </div>
+            <div class="switch">
+              <div class="switch__body">
+                <p class="switch__title">Publish immediately</p>
+                <p class="switch__hint">Off keeps it as a draft only you can see</p>
+              </div>
+              <input type="checkbox" aria-label="Publish immediately">
+            </div>
+            <button class="btn btn--block" type="button" style="margin-top:14px" onclick="DL.toast('Upload queued — image will be converted to WebP in the background')">
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> Upload
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="note">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <div><p>A processing file is not visible to students until the optimised version is ready.</p></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

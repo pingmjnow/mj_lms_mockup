@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch results &amp; sign-off — DentaLearn Coordinator</title>
+<meta name="description" content="Academic coordinator review of batch performance and final result sign-off.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="coordinator-results">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="row row--between">
+        <div>
+          <h1 class="page-title mb-0">Batch performance &amp; result sign-off</h1>
+          <p class="text-muted text-sm mb-0">Batch 2026/2027 · Semester 1 (Part 1) ·
+            <time data-utc-offset="0" data-fmt="date">today</time></p>
+        </div>
+        <span class="badge badge--warn" id="result-status">
+          <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>Pending sign-off</span>
+        </span>
+      </div>
+
+      <div class="grid grid--3 section" style="margin-top:16px">
+        <div class="stat">
+          <p class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Active students</p>
+          <p class="stat__value">35</p>
+          <p class="stat__sub">of 35 admitted</p>
+        </div>
+        <div class="stat">
+          <p class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg> Average attendance</p>
+          <p class="stat__value">86.2%</p>
+          <p class="stat__sub">4 students below 75%</p>
+        </div>
+        <div class="stat">
+          <p class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> Pass rate</p>
+          <p class="stat__value">91.4%</p>
+          <p class="stat__sub">3 students below the pass mark</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h3 class="mb-0">Semester 1 consolidated grade sheet</h3>
+            <p class="card__hint">Submitted by the faculty on
+              <time data-utc-offset="-1440" data-fmt="datetime">yesterday</time>
+              <button class="help" data-help="coordinator-signoff" aria-label="More information about sign-off">?</button>
+            </p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--ghost btn--sm" type="button">Download PDF</button>
+            <button class="btn btn--sm" data-approve="1" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> Sign off results
+            </button>
+          </div>
+        </div>
+
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead>
+              <tr><th>Course</th><th>Title</th><th class="num">Avg continuous /40</th><th class="num">Avg final /60</th><th>Students</th><th><span class="sr-only">Action</span></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Course" class="mono">DEN-101</td>
+                <td data-label="Title"><strong>Oral Anatomy &amp; Dental Histology</strong></td>
+                <td data-label="Avg continuous" class="num">32.4</td>
+                <td data-label="Avg final" class="num">46.8</td>
+                <td data-label="Students" class="num">35</td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" type="button">Review</button></td>
+              </tr>
+              <tr>
+                <td data-label="Course" class="mono">DEN-102</td>
+                <td data-label="Title"><strong>Dental Radiology &amp; Imaging</strong></td>
+                <td data-label="Avg continuous" class="num">30.1</td>
+                <td data-label="Avg final" class="num">44.2</td>
+                <td data-label="Students" class="num">35</td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" type="button">Review</button></td>
+              </tr>
+              <tr>
+                <td data-label="Course" class="mono">DEN-103</td>
+                <td data-label="Title"><strong>Infection Control &amp; Preventive Practice</strong></td>
+                <td data-label="Avg continuous" class="num">31.0</td>
+                <td data-label="Avg final" class="num">43.5</td>
+                <td data-label="Students" class="num">34</td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" type="button">Review</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note note--warn" style="margin-top:14px">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div><p><strong>1 student will be submitted as incomplete.</strong> Samuel Adeyemi has no final score and is
+            below 75% attendance. Signing off publishes the rest; his record stays open.</p></div>
+        </div>
+      </div>
+
+      <div class="grid grid--2" style="margin-top:16px">
+        <div class="card">
+          <div class="card__head"><h3 class="mb-0">Attendance compliance</h3></div>
+          <div class="stack-sm">
+            <div>
+              <div class="row row--between text-sm"><span>Online sessions (Zoom)</span><strong>88.1%</strong></div>
+              <div class="meter"><div class="meter__fill meter__fill--ok" style="width:88%"></div></div>
+            </div>
+            <div>
+              <div class="row row--between text-sm"><span>Offline practical labs</span><strong>82.4%</strong></div>
+              <div class="meter"><div class="meter__fill meter__fill--ok" style="width:82%"></div></div>
+            </div>
+            <div>
+              <div class="row row--between text-sm"><span>Manual overrides</span><strong>7</strong></div>
+              <div class="meter"><div class="meter__fill meter__fill--warn" style="width:20%"></div></div>
+            </div>
+          </div>
+          <p class="hint" style="margin-top:10px">All 7 overrides carry a written reason and an author. Nothing was
+            changed without a record.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__head"><h3 class="mb-0">What sign-off does</h3></div>
+          <ul class="list text-sm">
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-eye"></use></svg><div>Results become visible to students</div></li>
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-lock"></use></svg><div>The semester sheet is locked as the official record</div></li>
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-checkCircle"></use></svg><div>Faculty can no longer edit those results</div></li>
+            <li class="list__item"><svg class="icon" aria-hidden="true" style="color:var(--brand)"><use href="#i-lock"></use></svg><div>Your name, the time and the source are recorded permanently</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card__head">
+          <div><h3 class="mb-0">Students needing attention</h3>
+            <p class="card__hint">Below the attendance threshold, a missed requirement, or no final score</p></div>
+          <span class="badge badge--warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span>4 students</span></span>
+        </div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead><tr><th>Student</th><th>Student ID</th><th class="num">Attendance</th><th>Reason</th><th><span class="sr-only">Action</span></th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Student"><strong>Samuel Adeyemi</strong></td>
+                <td data-label="Student ID" class="mono">DEN/2026/003</td>
+                <td data-label="Attendance" class="num">68%</td>
+                <td data-label="Reason">Below 75% · no final score</td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" type="button" onclick="DL.toast('Opens the student record (simulated)')">Open record</button></td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong>Fatima Bello</strong></td>
+                <td data-label="Student ID" class="mono">DEN/2026/021</td>
+                <td data-label="Attendance" class="num">72%</td>
+                <td data-label="Reason">Two practical sessions missed</td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" type="button" onclick="DL.toast('Opens the student record (simulated)')">Open record</button></td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong>Chinedu Eze</strong></td>
+                <td data-label="Student ID" class="mono">DEN/2026/008</td>
+                <td data-label="Attendance" class="num">81%</td>
+                <td data-label="Reason">Assignment 3 not submitted</td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" type="button" onclick="DL.toast('Opens the student record (simulated)')">Open record</button></td>
+              </tr>
+              <tr>
+                <td data-label="Student"><strong>Ngozi Eze</strong></td>
+                <td data-label="Student ID" class="mono">DEN/2026/005</td>
+                <td data-label="Attendance" class="num">84%</td>
+                <td data-label="Reason">2 competencies pending verification</td>
+                <td data-label="Action"><button class="btn btn--ghost btn--sm" type="button" onclick="DL.toast('Opens the student record (simulated)')">Open record</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">The coordinator sees the same attendance and grade data faculty see — read-only, with every change traced to its author.</p>
+      </div>
+
+      <div class="modal" id="approve-modal" role="dialog" aria-modal="true" aria-labelledby="approve-title">
+        <div class="modal__panel">
+          <div class="modal__head">
+            <h2 id="approve-title">Sign off Semester 1 results?</h2>
+            <button class="modal__close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <p class="text-sm">You are signing off the consolidated results for 35 students. This publishes them to
+            students and locks the semester sheet as the official record. It cannot be undone — a correction needs a
+            new cycle, which is itself recorded.</p>
+          <dl class="kv text-sm">
+            <dt>Approver</dt><dd>Dr. M. Musa · Academic Coordinator</dd>
+            <dt>Time</dt><dd><time data-utc-offset="0" data-fmt="datetime">now</time></dd>
+            <dt>Records</dt><dd>105 course results · 1 incomplete</dd>
+          </dl>
+          <div class="btn-row" style="margin-top:14px">
+            <button class="btn" id="approve-confirm" type="button">Sign off &amp; publish</button>
+            <button class="btn btn--ghost" data-close type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

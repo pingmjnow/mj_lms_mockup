@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation settings — DentaLearn Admin</title>
+<meta name="description" content="Assessment weighting, pass mark, attendance threshold, grade bands, ID formats and branding.">
+<meta name="theme-color" content="#8A2F49">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* apply a saved theme and colour palette before first paint */try{if(localStorage.getItem("dl-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dl-palette")==="ocean")document.documentElement.setAttribute("data-palette","ocean")}catch(e){}</script>
+</head>
+<body data-page="admin-settings">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+
+    <main id="main" class="main" tabindex="-1">
+      <h1 class="page-title">Installation settings</h1>
+      <p class="text-muted text-sm">These values apply to this installation. They are data, not code — the university
+        can change them without a release.</p>
+
+      <div class="grid grid--2" style="margin-top:16px">
+        <div class="card">
+          <div class="card__head"><h3 class="mb-0">Assessment rules</h3></div>
+          <div class="grid grid--2">
+            <div class="form-field"><label for="s-cont">Continuous weight (%)</label><input class="input" id="s-cont" type="number" value="40"></div>
+            <div class="form-field"><label for="s-final">Final exam weight (%)</label><input class="input" id="s-final" type="number" value="60"></div>
+            <div class="form-field"><label for="s-pass">Pass mark (%)</label><input class="input" id="s-pass" type="number" value="50"></div>
+            <div class="form-field"><label for="s-comp">Minimum component (%)</label><input class="input" id="s-comp" type="number" value="40"></div>
+          </div>
+          <p class="hint">Seeded with 40/60, 50% and a 40% floor. Confirm the final values with the university before
+            the first result cycle.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__head"><h3 class="mb-0">Attendance</h3></div>
+          <div class="grid grid--2">
+            <div class="form-field"><label for="s-att">Threshold to sit finals (%)</label><input class="input" id="s-att" type="number" value="75"></div>
+            <div class="form-field"><label for="s-exc">Excused absences excluded?</label>
+              <select class="select" id="s-exc"><option selected>Yes — excluded from the calculation</option><option>No — counted as absent</option></select>
+            </div>
+          </div>
+          <p class="hint">Used by the eligibility flag on the results screen and by the student dashboard warning.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <div><h3 class="mb-0">Grade bands</h3><p class="card__hint">Applied after weighting</p></div>
+          <button class="btn btn--ghost btn--sm" type="button" onclick="DL.toast('Add a band (simulated)')">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Add band
+          </button>
+        </div>
+        <div class="table__wrap">
+          <table class="table table--stack">
+            <thead><tr><th>Grade</th><th class="num">From (%)</th><th class="num">To (%)</th><th>Pass</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Grade"><strong>A</strong></td><td data-label="From" class="num">75</td><td data-label="To" class="num">100</td><td data-label="Pass"><span class="badge badge--ok">Yes</span></td></tr>
+              <tr><td data-label="Grade"><strong>B</strong></td><td data-label="From" class="num">65</td><td data-label="To" class="num">74.99</td><td data-label="Pass"><span class="badge badge--ok">Yes</span></td></tr>
+              <tr><td data-label="Grade"><strong>C</strong></td><td data-label="From" class="num">55</td><td data-label="To" class="num">64.99</td><td data-label="Pass"><span class="badge badge--ok">Yes</span></td></tr>
+              <tr><td data-label="Grade"><strong>D</strong></td><td data-label="From" class="num">50</td><td data-label="To" class="num">54.99</td><td data-label="Pass"><span class="badge badge--ok">Yes</span></td></tr>
+              <tr><td data-label="Grade"><strong>F</strong></td><td data-label="From" class="num">0</td><td data-label="To" class="num">49.99</td><td data-label="Pass"><span class="badge badge--bad">No</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="card__head"><h3 class="mb-0">Identifiers</h3></div>
+          <div class="form-field"><label for="s-idt">Student ID format</label><input class="input mono" id="s-idt" value="{INST}-{YEAR}-{SERIAL}"></div>
+          <div class="form-field"><label for="s-roll">Roll number format</label><input class="input mono" id="s-roll" value="{PROG}-{YEAR}-{SERIAL}"></div>
+          <p class="hint">Tokens: <span class="mono">{INST}</span>, <span class="mono">{COUNTRY}</span>,
+            <span class="mono">{PROG}</span>, <span class="mono">{YEAR}</span>, <span class="mono">{SERIAL}</span>.
+            Numbers are generated once and never reused.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__head"><h3 class="mb-0">Branding &amp; retention</h3></div>
+          <div class="form-field"><label for="s-inst">Institution name</label><input class="input" id="s-inst" value="ABC Dental University"></div>
+          <div class="grid grid--2">
+            <div class="form-field"><label for="s-country">Country</label><input class="input" id="s-country" value="Liberia"></div>
+            <div class="form-field"><label for="s-tz">Timezone</label><input class="input" id="s-tz" value="UTC"></div>
+          </div>
+          <div class="form-field"><label for="s-ret">Recording retention (days)</label><input class="input" id="s-ret" type="number" value="180"></div>
+          <p class="hint">Recordings are deleted from Zoom after archiving and from S3 when this window expires.</p>
+        </div>
+      </div>
+
+      <div class="note note--warn">
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+        <div><p class="mb-0">Changing the pass mark or weighting after results are published does not rewrite history —
+          each result keeps the rule set it was calculated under. The change is recorded in the audit trail.</p></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:16px">
+        <button class="btn" type="button" onclick="DL.toast('Settings saved and audited (simulated)')">Save settings</button>
+        <button class="btn btn--ghost" type="button" onclick="DL.toast('Changes discarded (simulated)')">Discard</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="demobar"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
